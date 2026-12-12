@@ -1,0 +1,5791 @@
+:root {
+      --hero-cream: #fbf6f0;
+      --hero-brown: #513329;
+      --hero-wine: #771433;
+      --instrument-serif: "Instrument Serif", Georgia, serif;
+      --argentum-light: "ArgentumSansLight", "Argentum Sans", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html.smooth-wheel {
+      scroll-behavior: auto;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--hero-cream);
+    }
+
+    body {
+      color: var(--hero-brown);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /*
+      Referência do Photoshop/PDF:
+      prancheta completa: 1920 × 10618 px
+      área Hero até o início da próxima composição: 1920 × 904 px
+      Coordenadas abaixo usam a prancheta original como referência.
+    */
+    .hero {
+      position: relative;
+      width: min(100%, 1920px);
+      aspect-ratio: 1920 / 904;
+      margin-inline: auto;
+      overflow: hidden;
+      background: var(--hero-cream);
+      container-type: inline-size;
+    }
+
+    .hero__logo {
+      position: absolute;
+      top: 7.079646%;
+      left: 50%;
+      width: 12.083333%;
+      height: auto;
+      display: block;
+      transform: translateX(-50%);
+    }
+
+    .hero__title {
+      position: absolute;
+      top: 23.578540%;
+      left: 50%;
+      width: 100%;
+      margin: 0;
+      transform: translateX(-50%);
+      color: var(--hero-brown);
+      font-family: var(--instrument-serif);
+      font-size: min(5.833333vw, 112.00675px);
+      font-weight: 400;
+      line-height: 0.910659;
+      letter-spacing: -0.04em;
+      text-align: center;
+    }
+
+    .hero__title-line {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .hero__title-accent {
+      color: var(--hero-wine);
+    }
+
+    .hero__copy {
+      position: absolute;
+      top: 73.393805%;
+      left: 50%;
+      width: 100%;
+      margin: 0;
+      transform: translateX(-50%);
+      color: var(--hero-brown);
+      font-family: var(--argentum-light);
+      font-size: min(1.300799vw, 24.97534px);
+      font-weight: 300;
+      font-style: normal;
+      line-height: 1.19878;
+      letter-spacing: 0;
+      text-align: center;
+    }
+
+    .hero__copy-line {
+      display: block;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 1921px) {
+      .hero__title {
+        font-size: 112.00675px;
+      }
+
+      .hero__copy {
+        font-size: 24.97534px;
+      }
+    }
+
+    /*
+      No mobile, a composição passa a fluir verticalmente para preservar
+      a leitura. As quebras exatas do Photoshop são mantidas no desktop.
+    */
+    @media (max-width: 760px) {
+      .hero {
+        width: 100%;
+        aspect-ratio: auto;
+        min-height: 0;
+        padding: 34px 16px 64px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .hero__logo {
+        position: static;
+        width: 160px;
+        height: auto;
+        transform: none;
+        margin: 0 0 50px;
+        flex: 0 0 auto;
+      }
+
+      .hero__title {
+        position: static;
+        width: 100%;
+        transform: none;
+        font-size: clamp(42px, 9.5vw, 68px);
+        line-height: 0.91;
+      }
+
+      .hero__copy {
+        position: static;
+        width: 100%;
+        max-width: 520px;
+        transform: none;
+        margin-top: 30px;
+        font-size: clamp(12px, 3.4vw, 15px);
+        line-height: 1.35;
+      }
+
+      .hero__copy-line {
+        display: inline;
+        white-space: normal;
+      }
+
+      .hero__copy-line::after {
+        content: " ";
+      }
+    }
+
+    /*
+      SEGUNDA DOBRA — coordenadas medidas na prancheta PDF 1920 × 10618 px.
+      O arquivo da arte tem 1285 × 906 px e é mantido na proporção original.
+      A inclinação do papel já está incorporada no próprio PNG/WEBP:
+      não aplicamos rotação adicional.
+      A composição sobe 64 px sobre a Hero; a imagem e todo o texto
+      pertencem ao mesmo grupo, sem cortes e sem animações independentes.
+    */
+    .second-fold {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 1920px);
+      height: 906px;
+      margin: -64px auto 0;
+      overflow: visible;
+      background: var(--hero-cream);
+      container-type: inline-size;
+    }
+
+    /* A carta, o clipe e todo o texto formam uma única composição. */
+    .second-fold__composition {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 1285px;
+      height: 906px;
+      transform: translateX(-50%);
+    }
+
+    .second-fold__art {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      object-fit: contain;
+    }
+
+    .second-fold__content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+      transform: translate(-50%, -50%);
+    }
+
+    .second-fold__heading {
+      position: relative;
+      width: 100%;
+      margin: 0;
+      color: #fffaf7;
+      font-family: var(--instrument-serif);
+      font-size: 100px;
+      font-weight: 400;
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+      text-align: center;
+    }
+
+    .second-fold__heading-line {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .second-fold__heading-accent {
+      color: #dceefa;
+      font-style: italic;
+    }
+
+    .second-fold__copy {
+      position: relative;
+      top: auto;
+      left: auto;
+      width: 660px;
+      max-width: none;
+      margin: 0;
+      transform: none;
+      color: #fffaf7;
+      font-family: var(--argentum-light);
+      font-size: 20px;
+      font-weight: 300;
+      font-style: normal;
+      line-height: 24px;
+      letter-spacing: 0;
+      text-align: center;
+    }
+
+    .second-fold__paragraph {
+      margin: 0 0 18px;
+    }
+
+    .second-fold__paragraph:last-child {
+      margin-bottom: 0;
+    }
+
+    .second-fold__copy-line {
+      display: block;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 1920px) {
+      .second-fold {
+        height: 47.1875vw;
+        margin-top: -3.3333333vw;
+      }
+
+      .second-fold__composition {
+        width: 66.9270833vw;
+        height: 47.1875vw;
+      }
+
+      .second-fold__content {
+        gap: 1.5625vw;
+      }
+
+      .second-fold__heading {
+        font-size: 5.2083333vw;
+      }
+
+      .second-fold__copy {
+        width: 34.375vw;
+        font-size: 1.0416667vw;
+        line-height: 1.25;
+      }
+
+      .second-fold__paragraph {
+        margin-bottom: 0.9375vw;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .second-fold {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1920 / 906;
+        min-height: 0;
+        margin-top: -16px;
+      }
+
+      .second-fold__composition {
+        width: 66.9270833vw;
+        height: 47.1875vw;
+      }
+
+      .second-fold__art {
+        top: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      .second-fold__content {
+        gap: 1.5625vw;
+      }
+
+      .second-fold__heading {
+        font-size: 5.2083333vw;
+      }
+
+      .second-fold__copy {
+        width: 34.375vw;
+        font-size: 1.0416667vw;
+        line-height: 1.25;
+      }
+    }
+
+  
+    /*
+      TERCEIRA DOBRA — medidas conferidas diretamente no PDF 1920 × 10618 px.
+      Início desta seção na página: y=1810 px.
+      Final da seção / início da próxima arte: y=3429 px.
+      Prévia Camila: x=421, y=2286, 490 × 836 px.
+      Prévia Débora: x=1008, y=2286, 490 × 836 px.
+      Botões: x=569/1156, y=3155, 194 × 43 px.
+    */
+    .third-fold {
+      position: relative;
+      width: min(100%, 1920px);
+      margin-top: 24px;
+      height: 1619px;
+      margin-inline: auto;
+      overflow: hidden;
+      background: var(--hero-cream);
+      container-type: inline-size;
+    }
+
+    .third-fold__title {
+      position: absolute;
+      top: 111px;
+      left: 0;
+      width: 100%;
+      margin: 0;
+      color: var(--hero-brown);
+      font-family: var(--instrument-serif);
+      font-size: 90.02px;
+      font-weight: 400;
+      line-height: 94.05px;
+      letter-spacing: -0.04em;
+      text-align: center;
+    }
+
+    .third-fold__title-line {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .third-fold__description {
+      position: absolute;
+      top: 328px;
+      left: 50%;
+      width: 660px;
+      margin: 0;
+      transform: translateX(-50%);
+      color: var(--hero-brown);
+      font-family: var(--argentum-light);
+      font-size: 18.03px;
+      font-weight: 300;
+      line-height: 24.06px;
+      letter-spacing: 0;
+      text-align: center;
+    }
+
+    .third-fold__description-line {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .third-fold__project {
+      position: absolute;
+      top: 476px;
+      width: 490px;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .third-fold__project--camila {
+      left: 421px;
+    }
+
+    .third-fold__project--debora {
+      left: 1008px;
+    }
+
+    .third-fold__preview {
+      display: block;
+      width: 490px;
+      height: 836px;
+      max-width: none;
+      object-fit: contain;
+      border-radius: 26px;
+    }
+
+    .third-fold__button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 230px;
+      height: 52px;
+      margin-top: 30px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: 28px;
+      background: #771433;
+      color: #f4f0e4;
+      font-family: "ArgentumSansSemiBold", "Argentum Sans", Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: 0;
+      text-align: center;
+      white-space: nowrap;
+      box-shadow: 0 8px 15px rgba(58, 38, 35, 0.24),
+                  0 2px 5px rgba(58, 38, 35, 0.12);
+      cursor: pointer;
+      transition:
+        box-shadow 520ms cubic-bezier(.16,1,.3,1),
+        transform 520ms cubic-bezier(.16,1,.3,1);
+    }
+
+    .third-fold__button:hover {
+      transform: translateY(-4px) scale(1.015);
+      box-shadow: 0 11px 18px rgba(58, 38, 35, 0.27),
+                  0 3px 6px rgba(58, 38, 35, 0.13);
+    }
+
+    .third-fold__button:focus-visible {
+      outline: 2px solid var(--hero-brown);
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 1920px) {
+      .third-fold {
+        margin-top: 1.25vw;
+        height: 84.3229167vw;
+      }
+
+      .third-fold__title {
+        top: 5.78125vw;
+        font-size: 4.6885417vw;
+        line-height: 4.8984375vw;
+      }
+
+      .third-fold__description {
+        top: 17.0833333vw;
+        width: 34.375vw;
+        font-size: 0.9390625vw;
+        line-height: 1.253125vw;
+      }
+
+      .third-fold__project {
+        top: 24.7916667vw;
+        width: 25.5208333vw;
+      }
+
+      .third-fold__project--camila {
+        left: 21.9270833vw;
+      }
+
+      .third-fold__project--debora {
+        left: 52.5vw;
+      }
+
+      .third-fold__preview {
+        width: 25.5208333vw;
+        height: 43.5416667vw;
+        border-radius: 1.3541667vw;
+      }
+
+      .third-fold__button {
+        width: 11.9791667vw;
+        height: 2.7083333vw;
+        margin-top: 1.5625vw;
+        border-radius: 1.4583333vw;
+        font-size: 0.8333333vw;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .third-fold {
+        margin-top: clamp(24px, 6.77vw, 52px);
+        height: auto;
+        min-height: 0;
+        padding: 54px 18px 70px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .third-fold__title {
+        position: static;
+        width: 100%;
+        transform: none;
+        font-size: clamp(42px, 8.5vw, 62px);
+        line-height: 0.98;
+      }
+
+      .third-fold__description {
+        position: static;
+        width: min(100%, 540px);
+        transform: none;
+        margin-top: 22px;
+        font-size: 14px;
+        line-height: 1.35;
+      }
+
+      .third-fold__description-line {
+        display: inline;
+        white-space: normal;
+      }
+
+      .third-fold__description-line::after {
+        content: " ";
+      }
+
+      .third-fold__project {
+        position: static;
+        width: min(100%, 490px);
+        margin-top: 34px;
+      }
+
+      .third-fold__preview {
+        width: 100%;
+        height: auto;
+        max-width: 490px;
+        border-radius: 18px;
+      }
+
+      .third-fold__button {
+        width: 230px;
+        height: 52px;
+        margin-top: 20px;
+        border-radius: 28px;
+        font-size: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .third-fold__button {
+        transition: none;
+      }
+    }
+
+  
+    /* Entrada suave e recorrente: anima novamente sempre que o elemento reentra na área visível. */
+    html.js .reveal {
+      opacity: 0;
+      translate: 0 30px;
+      transition:
+        opacity 1.65s cubic-bezier(.16,1,.3,1),
+        translate 1.65s cubic-bezier(.16,1,.3,1);
+      will-change: opacity, translate;
+    }
+
+    html.js .reveal.is-visible {
+      opacity: 1;
+      translate: 0 0;
+      will-change: auto;
+    }
+
+    html.js .reveal--delay-1 { transition-delay: 170ms; }
+    html.js .reveal--delay-2 { transition-delay: 340ms; }
+    html.js .reveal--delay-3 { transition-delay: 510ms; }
+
+    /* As quatro barras entram individualmente, mantendo a mesma duração e o mesmo movimento. */
+    html.js .reveal--accordion-step-1 { transition-delay: 0ms; }
+    html.js .reveal--accordion-step-2 { transition-delay: 200ms; }
+    html.js .reveal--accordion-step-3 { transition-delay: 400ms; }
+    html.js .reveal--accordion-step-4 { transition-delay: 600ms; }
+
+    /* Papel da segunda dobra: pequena subida com escala sutil, preservando a centralização. */
+    html.js .reveal--paper {
+      translate: 0 48px;
+      scale: .982;
+      transition:
+        opacity 1.85s cubic-bezier(.16,1,.3,1),
+        translate 1.85s cubic-bezier(.16,1,.3,1),
+        scale 1.85s cubic-bezier(.16,1,.3,1);
+    }
+
+    html.js .reveal--paper.is-visible {
+      translate: 0 0;
+      scale: 1;
+    }
+
+    /* Prévia da esquerda e da direita entram de seus respectivos lados. */
+    html.js .reveal--from-left {
+      translate: -64px 0;
+      transition-duration: 1.7s;
+      transition-timing-function: cubic-bezier(.16,1,.3,1);
+    }
+
+    html.js .reveal--from-right {
+      translate: 64px 0;
+      transition-duration: 1.7s;
+      transition-timing-function: cubic-bezier(.16,1,.3,1);
+    }
+
+    html.js .reveal--from-left.is-visible,
+    html.js .reveal--from-right.is-visible {
+      translate: 0 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html.js .reveal,
+      html.js .reveal.is-visible {
+        opacity: 1;
+        translate: none;
+        scale: 1;
+        transition: none;
+        will-change: auto;
+      }
+    }
+
+  
+    /*
+      QUARTA DOBRA — medições na prancheta de 1920 × 10618 px.
+      Papel: x=400, y=3426, 1120 × 790 px (arquivo original sem deformação).
+      Ajuste de espaçamento uniforme: margem após 3ª dobra = 130 px visuais; após o papel = 130 px.
+      Título: início aproximado em y=3566 px; duas linhas.
+      Primeira barra: x=672, y=3752 px; 576 × 61 px.
+      Intervalo vertical entre barras: aproximadamente 21 px.
+    */
+    .fourth-fold {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 1920px);
+      height: 1001px;
+      margin: -88px auto 0;
+      overflow: visible;
+      background: var(--hero-cream);
+      container-type: inline-size;
+    }
+
+    .fourth-fold__paper {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      display: block;
+      width: 1143px;
+      height: 871px;
+      max-width: none;
+      transform: translateX(-50%);
+      object-fit: contain;
+    }
+
+    .fourth-fold__title {
+      position: absolute;
+      top: 136px;
+      left: 0;
+      width: 100%;
+      margin: 0;
+      color: #fbf6f0;
+      font-family: var(--instrument-serif);
+      font-size: 90.02px;
+      font-weight: 400;
+      line-height: 94.05px;
+      letter-spacing: -0.04em;
+      text-align: center;
+    }
+
+    .fourth-fold__title-line {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .fourth-fold__title-line + .fourth-fold__title-line {
+      margin-top: .1em;
+    }
+
+    .fourth-fold__accordion {
+      position: absolute;
+      top: 364px;
+      left: 50%;
+      width: 700px;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 21px;
+    }
+
+    .fourth-fold__item {
+      width: 100%;
+      margin: 0;
+    }
+
+    .fourth-fold__trigger {
+      width: 100%;
+      min-height: 61px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 0 23px 0 24px;
+      border: 0;
+      border-radius: 14px;
+      background: #dceefa;
+      color: #513329;
+      font-family: var(--argentum-light);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0;
+      text-align: left;
+      cursor: pointer;
+      transition: border-radius 420ms cubic-bezier(.16,1,.3,1), background-color 420ms cubic-bezier(.16,1,.3,1), box-shadow 520ms cubic-bezier(.16,1,.3,1), transform 520ms cubic-bezier(.16,1,.3,1);
+    }
+
+    .fourth-fold__item:not(.is-open) .fourth-fold__trigger:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 9px 18px rgba(37, 22, 18, .16);
+    }
+
+    .fourth-fold__trigger:focus-visible {
+      outline: 3px solid #fbf6f0;
+      outline-offset: 3px;
+    }
+
+    .fourth-fold__trigger::after {
+      content: "";
+      display: block;
+      flex: 0 0 10px;
+      width: 10px;
+      height: 10px;
+      margin-top: -5px;
+      border-right: 3px solid #513329;
+      border-bottom: 3px solid #513329;
+      transform: rotate(45deg);
+      transition: transform 260ms ease, margin-top 260ms ease;
+    }
+
+    .fourth-fold__item.is-open .fourth-fold__trigger {
+      /* Zera os cantos inferiores enquanto o painel está aberto,
+         unindo visualmente a barra azul à caixa de descrição. */
+      border-radius: 14px 14px 0 0;
+    }
+
+    .fourth-fold__item.is-open .fourth-fold__trigger::after {
+      margin-top: 5px;
+      transform: rotate(225deg);
+    }
+
+    .fourth-fold__panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition:
+        grid-template-rows 420ms cubic-bezier(.22,.61,.36,1),
+        opacity 300ms ease;
+    }
+
+    .fourth-fold__panel-inner {
+      min-height: 0;
+      overflow: hidden;
+      padding: 0 24px;
+      border-radius: 0 0 12px 12px;
+      background: #dceefa;
+      color: #513329;
+      font-family: var(--argentum-light);
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.45;
+      letter-spacing: 0;
+      transition: padding 360ms ease;
+    }
+
+    .fourth-fold__panel-inner p {
+      margin: 0;
+      font: inherit;
+    }
+
+    .fourth-fold__item.is-open .fourth-fold__panel {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .fourth-fold__item.is-open .fourth-fold__panel-inner {
+      padding: 13px 24px 16px;
+    }
+
+    @media (max-width: 1920px) {
+      .fourth-fold {
+        height: 52.1354167vw;
+        margin-top: -4.5833333vw;
+      }
+
+      .fourth-fold__paper {
+        width: 59.53125vw;
+        height: 45.3645833vw;
+      }
+
+      .fourth-fold__title {
+        top: 7.0833333vw;
+        font-size: 4.6885417vw;
+        line-height: 4.8984375vw;
+      }
+
+      .fourth-fold__accordion {
+        top: 18.9583333vw;
+        width: 36.4583333vw;
+        gap: 1.09375vw;
+      }
+
+      .fourth-fold__trigger {
+        min-height: 3.1770833vw;
+        border-radius: 0.7291667vw;
+        padding: 0 1.1979167vw 0 1.25vw;
+        gap: 0.9375vw;
+        font-size: 1.1458333vw;
+      }
+
+      .fourth-fold__trigger::after {
+        flex-basis: 0.5208333vw;
+        width: 0.5208333vw;
+        height: 0.5208333vw;
+        border-right-width: 0.15625vw;
+        border-bottom-width: 0.15625vw;
+      }
+
+      .fourth-fold__panel-inner {
+        padding-right: 1.25vw;
+        padding-left: 1.25vw;
+        border-radius: 0 0 0.625vw 0.625vw;
+        font-size: 0.8854167vw;
+      }
+
+      .fourth-fold__item.is-open .fourth-fold__panel-inner {
+        padding: 0.6770833vw 1.25vw 0.8333333vw;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .fourth-fold {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        margin-top: clamp(24px, 6.77vw, 52px);
+        padding: 7vw 5vw 9vw;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        overflow: hidden;
+      }
+
+      .fourth-fold__paper {
+        width: 100%;
+        height: 100%;
+        top: 0;
+        object-fit: fill;
+      }
+
+      .fourth-fold__title {
+        position: relative;
+        top: auto;
+        left: auto;
+        z-index: 1;
+        font-size: clamp(42px, 8.5vw, 62px);
+        line-height: 0.98;
+      }
+
+      .fourth-fold__accordion {
+        position: relative;
+        top: auto;
+        left: auto;
+        z-index: 1;
+        width: min(88%, 700px);
+        margin-top: clamp(22px, 3.5vw, 34px);
+        transform: none;
+        gap: 7px;
+      }
+
+      .fourth-fold__trigger {
+        min-height: 34px;
+        border-radius: 9px;
+        padding: 0 12px;
+        font-size: clamp(11px, 2.8vw, 16px);
+      }
+
+      .fourth-fold__trigger::after {
+        flex-basis: 7px;
+        width: 7px;
+        height: 7px;
+        border-right-width: 2px;
+        border-bottom-width: 2px;
+      }
+
+      .fourth-fold__panel-inner {
+        font-size: clamp(10px, 2.3vw, 13px);
+        line-height: 1.35;
+        padding-right: 12px;
+        padding-left: 12px;
+      }
+
+      .fourth-fold__item.is-open .fourth-fold__panel-inner {
+        padding: 9px 12px 11px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fourth-fold__trigger,
+      .fourth-fold__trigger::after,
+      .fourth-fold__panel,
+      .fourth-fold__panel-inner {
+        transition: none;
+      }
+    }
+
+  
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+  
+    /*
+      QUINTA DOBRA — medição do PDF original (1920 × 10618 px).
+      Fundo vinho: Y=4394 até Y=5460 (1066 px).
+      Título: início em Y≈4575.
+      Cartões: 456 × 190 px; primeira fileira começa em Y=4808.
+      A composição de 3 cartões visíveis ocupa 1416 px, centralizada na página.
+    */
+    .fifth-fold {
+      position: relative;
+      width: min(100%, 1920px);
+      height: 1066px;
+      margin: 92px auto 0;
+      overflow: hidden;
+      background: #771433;
+      color: #fbf6f0;
+      container-type: inline-size;
+    }
+
+    .fifth-fold__title {
+      position: absolute;
+      top: 169px;
+      left: 50%;
+      width: 850px;
+      max-width: calc(100% - 80px);
+      margin: 0;
+      transform: translateX(-50%);
+      color: #fbf6f0;
+      font-family: var(--argentum-light);
+      font-size: 42px;
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: 0;
+      text-align: center;
+    }
+
+    .fifth-fold__title-line {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .fifth-fold__title-emphasis {
+      color: #d9ebf9;
+      font-weight: 600;
+    }
+
+    .fifth-fold__carousel-shell {
+      --card-width: 456px;
+      --card-height: 190px;
+      --card-gap: 24px;
+      position: absolute;
+      top: 356px;
+      left: 50%;
+      width: calc(var(--card-width) * 3 + var(--card-gap) * 2 + 140px);
+      transform: translateX(-50%);
+    }
+
+    .fifth-fold__viewport {
+      width: calc(var(--card-width) * 3 + var(--card-gap) * 2);
+      height: calc(var(--card-height) + 100px);
+      margin: 0 auto;
+      overflow: hidden;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .fifth-fold__track {
+      position: absolute;
+      top: 46px;
+      left: 0;
+      display: flex;
+      align-items: center;
+      gap: var(--card-gap);
+      width: max-content;
+      transition: transform 850ms cubic-bezier(.16,1,.3,1);
+      will-change: transform;
+    }
+
+    .fifth-fold__card {
+      position: relative;
+      flex: 0 0 var(--card-width);
+      width: var(--card-width);
+      height: var(--card-height);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 22px 14px;
+      background: #f0eced;
+      color: #50322a;
+      text-align: center;
+      opacity: .62;
+      filter: blur(2.6px);
+      transform: scale(.94);
+      transform-origin: center center;
+      transition:
+        filter 850ms cubic-bezier(.16,1,.3,1),
+        opacity 850ms cubic-bezier(.16,1,.3,1),
+        transform 850ms cubic-bezier(.16,1,.3,1);
+      user-select: none;
+    }
+
+    .fifth-fold__card.is-active {
+      z-index: 2;
+      opacity: 1;
+      filter: blur(0);
+      transform: scale(1);
+    }
+
+    .fifth-fold__card.is-side {
+      opacity: .62;
+      filter: blur(2.6px);
+      transform: scale(.94);
+    }
+
+    .fifth-fold__card-content {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fifth-fold__check {
+      display: block;
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+      margin: 0 0 9px;
+      flex: 0 0 auto;
+    }
+
+    .fifth-fold__card h3 {
+      margin: 0 0 7px;
+      color: #50322a;
+      font-family: var(--argentum-light);
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: 0;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .fifth-fold__card p {
+      max-width: 410px;
+      margin: 0;
+      color: #50322a;
+      font-family: var(--argentum-light);
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.18;
+      letter-spacing: 0;
+      text-align: center;
+    }
+
+    .fifth-fold__card-line {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .fifth-fold__clip {
+      position: absolute;
+      z-index: 3;
+      top: -46px;
+      left: 50%;
+      width: 456px;
+      height: 228px;
+      max-width: none;
+      object-fit: contain;
+      transform: translateX(-50%) translateY(7px);
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        opacity 560ms cubic-bezier(.16,1,.3,1),
+        transform 760ms cubic-bezier(.16,1,.3,1);
+    }
+
+    .fifth-fold__card.is-active .fifth-fold__clip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .fifth-fold__arrow {
+      position: absolute;
+      z-index: 5;
+      top: 50%;
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 1px solid rgba(251,246,240,.72);
+      border-radius: 50%;
+      background: rgba(251,246,240,.08);
+      color: #fbf6f0;
+      transform: translateY(-50%);
+      cursor: pointer;
+      transition:
+        background 420ms cubic-bezier(.16,1,.3,1),
+        border-color 420ms cubic-bezier(.16,1,.3,1),
+        transform 420ms cubic-bezier(.16,1,.3,1);
+    }
+
+    .fifth-fold__arrow:hover {
+      background: rgba(251,246,240,.2);
+      border-color: #fbf6f0;
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .fifth-fold__arrow:focus-visible {
+      outline: 2px solid #d9ebf9;
+      outline-offset: 4px;
+    }
+
+    .fifth-fold__arrow::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-top: 2px solid currentColor;
+      border-right: 2px solid currentColor;
+    }
+
+    .fifth-fold__arrow--prev {
+      left: 0;
+    }
+
+    .fifth-fold__arrow--prev::before {
+      transform: rotate(-135deg);
+      margin-left: 4px;
+    }
+
+    .fifth-fold__arrow--next {
+      right: 0;
+    }
+
+    .fifth-fold__arrow--next::before {
+      transform: rotate(45deg);
+      margin-right: 4px;
+    }
+
+    .fifth-fold__live {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 1920px) {
+      .fifth-fold {
+        height: 55.5208333vw;
+        margin-top: 4.7916667vw;
+      }
+
+      .fifth-fold__title {
+        top: 8.8020833vw;
+        width: 44.2708333vw;
+        max-width: calc(100% - 4.1666667vw);
+        font-size: 2.1875vw;
+      }
+
+      .fifth-fold__carousel-shell {
+        --card-width: 23.75vw;
+        --card-height: 9.8958333vw;
+        --card-gap: 1.25vw;
+        top: 18.5416667vw;
+        width: calc(var(--card-width) * 3 + var(--card-gap) * 2 + 7.2916667vw);
+      }
+
+      .fifth-fold__viewport {
+        width: calc(var(--card-width) * 3 + var(--card-gap) * 2);
+        height: calc(var(--card-height) + 5.2083333vw);
+      }
+
+      .fifth-fold__track {
+        top: 2.3958333vw;
+      }
+
+      .fifth-fold__card {
+        padding: .9375vw 1.1458333vw .7291667vw;
+      }
+
+      .fifth-fold__check {
+        width: 1.1458333vw;
+        height: 1.1458333vw;
+        margin-bottom: .46875vw;
+      }
+
+      .fifth-fold__card h3 {
+        margin-bottom: .3645833vw;
+        font-size: .9895833vw;
+      }
+
+      .fifth-fold__card p {
+        max-width: 21.3541667vw;
+        font-size: .9375vw;
+      }
+
+      .fifth-fold__clip {
+        top: -2.3958333vw;
+        width: 23.75vw;
+        height: 11.875vw;
+      }
+
+      .fifth-fold__arrow {
+        width: 2.5vw;
+        height: 2.5vw;
+      }
+
+      .fifth-fold__arrow::before {
+        width: .5208333vw;
+        height: .5208333vw;
+        border-width: .1041667vw;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .fifth-fold {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        margin-top: clamp(24px, 6.77vw, 52px);
+        padding: 58px 0 70px;
+      }
+
+      .fifth-fold__title {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: calc(100% - 32px);
+        max-width: 560px;
+        margin: 0 auto;
+        transform: none;
+        font-size: clamp(23px, 5.3vw, 34px);
+        line-height: 1.22;
+      }
+
+      .fifth-fold__title-line {
+        display: inline;
+        white-space: normal;
+      }
+
+      .fifth-fold__title-line::after {
+        content: " ";
+      }
+
+      .fifth-fold__carousel-shell {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
+        margin: 58px auto 0;
+        transform: none;
+        --card-width: min(456px, 78vw);
+        --card-height: calc(var(--card-width) * .4166667);
+        --card-gap: 16px;
+      }
+
+      .fifth-fold__viewport {
+        width: calc(100% - 28px);
+        max-width: 620px;
+        height: calc(var(--card-height) + 70px);
+        margin: 0 auto;
+      }
+
+      .fifth-fold__track {
+        top: calc(var(--card-width) * .1008772);
+      }
+
+      .fifth-fold__card {
+        padding: 14px 14px 12px;
+      }
+
+      .fifth-fold__check {
+        width: 18px;
+        height: 18px;
+        margin-bottom: 6px;
+      }
+
+      .fifth-fold__card h3 {
+        margin-bottom: 5px;
+        font-size: clamp(12px, 3.2vw, 16px);
+      }
+
+      .fifth-fold__card p {
+        max-width: 100%;
+        font-size: clamp(11px, 2.9vw, 14px);
+        line-height: 1.18;
+      }
+
+      .fifth-fold__card-line {
+        display: inline;
+        white-space: normal;
+      }
+
+      .fifth-fold__card-line::after {
+        content: " ";
+      }
+
+      .fifth-fold__clip {
+        top: calc(var(--card-width) * -.1008772);
+        width: var(--card-width);
+        height: calc(var(--card-width) * .5);
+      }
+
+      .fifth-fold__arrow {
+        top: 50%;
+        width: 36px;
+        height: 36px;
+        border-color: rgba(251,246,240,.82);
+        background: rgba(119,20,51,.55);
+      }
+
+      .fifth-fold__arrow--prev {
+        left: 0;
+      }
+
+      .fifth-fold__arrow--next {
+        right: 0;
+      }
+
+      .fifth-fold__arrow::before {
+        width: 8px;
+        height: 8px;
+        border-width: 1.5px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fifth-fold__track,
+      .fifth-fold__card,
+      .fifth-fold__clip,
+      .fifth-fold__arrow {
+        transition: none !important;
+      }
+    }
+
+  
+    /* ===== Quinta dobra — carrossel corrigido usando a prancheta original ===== */
+    .fifth-fold__carousel-shell {
+      --card-width: 456px;
+      --card-height: 190px;
+      --card-gap: 24px;
+      --clip-overhang: 39px;
+      position: absolute;
+      top: 375px;
+      left: 50%;
+      width: calc(var(--card-width) * 3 + var(--card-gap) * 2 + 172px);
+      transform: translateX(-50%);
+    }
+
+    .fifth-fold__viewport {
+      width: calc(var(--card-width) * 3 + var(--card-gap) * 2 + 32px);
+      height: calc(var(--card-height) + var(--clip-overhang));
+      margin: 0 auto;
+      overflow: hidden;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .fifth-fold__track {
+      position: absolute;
+      top: var(--clip-overhang);
+      left: 0;
+      display: flex;
+      align-items: center;
+      gap: var(--card-gap);
+      width: max-content;
+      transition: transform 850ms cubic-bezier(.16,1,.3,1);
+      will-change: transform;
+    }
+
+    .fifth-fold__card {
+      position: relative;
+      flex: 0 0 var(--card-width);
+      width: var(--card-width);
+      height: var(--card-height);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 22px 14px;
+      background: #f1ecec;
+      color: #50322a;
+      text-align: center;
+      opacity: .62;
+      filter: blur(2.6px);
+      transform: none;
+      overflow: visible;
+      isolation: isolate;
+      transition:
+        filter 850ms cubic-bezier(.16,1,.3,1),
+        opacity 1050ms cubic-bezier(.16,1,.3,1);
+      user-select: none;
+    }
+
+    .fifth-fold__card.is-active {
+      z-index: 2;
+      opacity: 1;
+      filter: blur(0);
+    }
+
+    .fifth-fold__card.is-side {
+      opacity: .62;
+      filter: blur(2.6px);
+    }
+
+    .fifth-fold__card-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fifth-fold__card-art {
+      position: absolute;
+      z-index: 1;
+      top: calc(-1 * var(--clip-overhang));
+      left: 0;
+      display: block;
+      width: var(--card-width);
+      height: calc(var(--card-width) * .5);
+      max-width: none;
+      object-fit: fill;
+      pointer-events: none;
+      clip-path: inset(0 0 0 0);
+      transition: clip-path 650ms cubic-bezier(.16,1,.3,1);
+    }
+
+    /* A arte original contém folha + prendedor; nos laterais escondemos somente o prendedor. */
+    .fifth-fold__card:not(.is-active) .fifth-fold__card-art {
+      clip-path: inset(var(--clip-overhang) 0 0 0);
+    }
+
+    .fifth-fold__arrow {
+      position: absolute;
+      z-index: 5;
+      top: calc(50% + 19.5px);
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 1px solid rgba(251,246,240,.72);
+      border-radius: 50%;
+      background: rgba(251,246,240,.08);
+      color: #fbf6f0;
+      transform: translateY(-50%);
+      cursor: pointer;
+      transition:
+        background 420ms cubic-bezier(.16,1,.3,1),
+        border-color 420ms cubic-bezier(.16,1,.3,1),
+        transform 420ms cubic-bezier(.16,1,.3,1);
+    }
+
+    .fifth-fold__arrow--prev { left: 0; }
+    .fifth-fold__arrow--next { right: 0; }
+
+    @media (max-width: 1920px) {
+      .fifth-fold__carousel-shell {
+        --card-width: 23.75vw;
+        --card-height: 9.8958333vw;
+        --card-gap: 1.25vw;
+        --clip-overhang: 2.03125vw;
+        top: 19.53125vw;
+        width: calc(var(--card-width) * 3 + var(--card-gap) * 2 + 8.9583333vw);
+      }
+
+      .fifth-fold__viewport {
+        width: calc(var(--card-width) * 3 + var(--card-gap) * 2);
+        height: calc(var(--card-height) + var(--clip-overhang));
+      }
+
+      .fifth-fold__track { top: var(--clip-overhang); }
+
+      .fifth-fold__card-art {
+        top: calc(-1 * var(--clip-overhang));
+        width: var(--card-width);
+        height: calc(var(--card-width) * .5);
+      }
+
+      .fifth-fold__card:not(.is-active) .fifth-fold__card-art {
+        clip-path: inset(var(--clip-overhang) 0 0 0);
+      }
+
+      .fifth-fold__arrow {
+        top: calc(50% + 1.015625vw);
+        width: 2.5vw;
+        height: 2.5vw;
+      }
+
+      .fifth-fold__arrow::before {
+        width: .5208333vw;
+        height: .5208333vw;
+        border-width: .1041667vw;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .fifth-fold__carousel-shell {
+        --card-width: min(456px, calc(100vw - 88px));
+        --card-height: calc(var(--card-width) * .4166667);
+        --card-gap: 16px;
+        --clip-overhang: calc(var(--card-width) * .0855263);
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
+        margin: 58px auto 0;
+        transform: none;
+      }
+
+      /* Em telas estreitas, um cartão inteiro por vez mantém texto legível e sem cortes. */
+      .fifth-fold__viewport {
+        width: calc(var(--card-width) + 32px);
+        max-width: calc(100vw - 32px);
+        height: calc(var(--card-height) + var(--clip-overhang));
+        margin: 0 auto;
+      }
+
+      .fifth-fold__track { top: var(--clip-overhang); }
+
+      .fifth-fold__card:not(.is-active) { visibility: hidden; }
+
+      .fifth-fold__card-art {
+        top: calc(-1 * var(--clip-overhang));
+        width: var(--card-width);
+        height: calc(var(--card-width) * .5);
+      }
+
+      .fifth-fold__card:not(.is-active) .fifth-fold__card-art {
+        clip-path: inset(var(--clip-overhang) 0 0 0);
+      }
+
+      .fifth-fold__arrow {
+        top: calc(50% + 4.2763158vw);
+        width: 36px;
+        height: 36px;
+      }
+
+      .fifth-fold__arrow--prev { left: 0; }
+      .fifth-fold__arrow--next { right: 0; }
+      .fifth-fold__arrow::before {
+        width: 8px;
+        height: 8px;
+        border-width: 1.5px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fifth-fold__track,
+      .fifth-fold__card,
+      .fifth-fold__card-art,
+      .fifth-fold__arrow {
+        transition: none !important;
+      }
+    }
+
+  
+    /* ===== Quinta dobra: cartões laterais sem prendedor e navegação manual ===== */
+    .fifth-fold__viewport {
+      overflow: visible;
+    }
+
+    .fifth-fold__card {
+      opacity: .43;
+      filter: blur(2.6px);
+      overflow: visible;
+      transform: none;
+    }
+
+    .fifth-fold__card.is-side {
+      opacity: .43;
+      filter: blur(2.6px);
+    }
+
+    .fifth-fold__card.is-active {
+      opacity: 1;
+      filter: blur(0);
+    }
+
+    /* A arte completa com clipe existe em todos os cartões, mas só aparece no centro.
+       Nos laterais fica apenas o retângulo claro do próprio cartão. */
+    .fifth-fold__card-art {
+      position: absolute;
+      z-index: 1;
+      top: calc(-1 * var(--clip-overhang));
+      left: 0;
+      width: var(--card-width);
+      height: calc(var(--card-width) * .5);
+      max-width: none;
+      display: block;
+      object-fit: fill;
+      opacity: 0;
+      clip-path: none;
+      pointer-events: none;
+      transition: opacity 560ms cubic-bezier(.16,1,.3,1);
+    }
+
+    .fifth-fold__card.is-active .fifth-fold__card-art {
+      opacity: 1;
+    }
+
+    .fifth-fold__card:not(.is-active) .fifth-fold__card-art {
+      opacity: 0;
+      clip-path: none;
+    }
+
+    @media (max-width: 1920px) {
+      .fifth-fold__viewport {
+        overflow: visible;
+      }
+
+      .fifth-fold__card {
+        opacity: .43;
+        filter: blur(2.6px);
+        transform: none;
+      }
+
+      .fifth-fold__card.is-active {
+        opacity: 1;
+        filter: blur(0);
+      }
+
+      .fifth-fold__card.is-side {
+        opacity: .43;
+        filter: blur(2.6px);
+      }
+
+      .fifth-fold__card-art {
+        top: calc(-1 * var(--clip-overhang));
+        width: var(--card-width);
+        height: calc(var(--card-width) * .5);
+        opacity: 0;
+      }
+
+      .fifth-fold__card.is-active .fifth-fold__card-art {
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .fifth-fold__viewport {
+        overflow: hidden;
+      }
+
+      .fifth-fold__card:not(.is-active),
+      .fifth-fold__card.is-side {
+        visibility: hidden;
+        opacity: 0;
+      }
+
+      .fifth-fold__card.is-active {
+        visibility: visible;
+        opacity: 1;
+        filter: none;
+      }
+
+      .fifth-fold__card-art {
+        top: calc(-1 * var(--clip-overhang));
+        opacity: 0;
+      }
+
+      .fifth-fold__card.is-active .fifth-fold__card-art {
+        opacity: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fifth-fold__track,
+      .fifth-fold__card,
+      .fifth-fold__card-art,
+      .fifth-fold__arrow {
+        transition: none !important;
+      }
+    }
+
+  
+    /* Quinta dobra: janela de exibição limitada a três cartões inteiros. */
+    .fifth-fold__viewport {
+      overflow: hidden !important;
+      width: calc(var(--card-width) * 3 + var(--card-gap) * 2);
+    }
+
+    .fifth-fold__track {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      width: max-content;
+    }
+
+    .fifth-fold__card {
+      flex: 0 0 var(--card-width);
+      box-sizing: border-box;
+      transform: none !important;
+    }
+
+    .fifth-fold__card.is-active {
+      opacity: 1 !important;
+      filter: blur(0) !important;
+    }
+
+    .fifth-fold__card.is-side {
+      opacity: .43 !important;
+      filter: blur(2.6px) !important;
+    }
+
+    @media (max-width: 760px) {
+      .fifth-fold__viewport {
+        width: calc(var(--card-width) + 32px);
+        overflow: hidden !important;
+      }
+    }
+
+  
+    /*
+      SEXTA DOBRA — posições medidas no PDF original de 1920 × 10618 px.
+      Início da seção: Y=5460 px. Fim do fundo creme: Y≈6648 px.
+      Título: Y≈5600 px. Texto de apoio: Y≈5791 px.
+      Lista: Y≈5888 px; altura aproximada de cada linha: 96 px.
+    */
+    .sixth-fold {
+      position: relative;
+      width: min(100%, 1920px);
+      height: 1188px;
+      margin: 0 auto;
+      overflow: visible;
+      background: var(--hero-cream);
+      color: var(--hero-brown);
+      container-type: inline-size;
+    }
+
+    .sixth-fold__title {
+      position: absolute;
+      top: 140px;
+      left: 50%;
+      width: 900px;
+      max-width: calc(100% - 48px);
+      margin: 0;
+      transform: translateX(-50%);
+      color: var(--hero-brown);
+      font-family: var(--instrument-serif);
+      font-size: 90.02px;
+      font-weight: 400;
+      line-height: 80px;
+      letter-spacing: -0.04em;
+      text-align: center;
+    }
+
+    .sixth-fold__title-line {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .sixth-fold__intro {
+      position: absolute;
+      top: 331px;
+      left: 50%;
+      width: 680px;
+      max-width: calc(100% - 48px);
+      margin: 0;
+      transform: translateX(-50%);
+      color: var(--hero-brown);
+      font-family: var(--argentum-light);
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 24px;
+      letter-spacing: 0;
+      text-align: center;
+    }
+
+    .sixth-fold__intro-line {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .sixth-fold__list {
+      position: absolute;
+      top: 408px;
+      left: calc(50% - 48px);
+      width: 538px;
+      margin: 0;
+      padding: 0;
+      transform: translateX(-50%);
+      list-style: none;
+    }
+
+    .sixth-fold__item {
+      position: relative;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    .sixth-fold__item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 150px;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: rgba(81, 51, 41, .34);
+      pointer-events: none;
+    }
+
+    .sixth-fold__trigger {
+      position: relative;
+      display: grid;
+      grid-template-columns: 72px 78px minmax(0, 1fr) 30px;
+      align-items: center;
+      width: 100%;
+      min-height: 96px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--hero-brown);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .sixth-fold__trigger:focus-visible {
+      outline: 2px solid var(--hero-wine);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    .sixth-fold__plus {
+      position: relative;
+      display: block;
+      width: 20px;
+      height: 20px;
+      justify-self: end;
+      align-self: center;
+      margin-left: 0;
+      margin-right: 4px;
+      color: var(--hero-brown);
+    }
+
+    .sixth-fold__plus::before,
+    .sixth-fold__plus::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      display: block;
+      background: currentColor;
+      transform: translate(-50%, -50%);
+      transition: transform 360ms cubic-bezier(.16,1,.3,1);
+    }
+
+    .sixth-fold__plus::before {
+      width: 19px;
+      height: 2px;
+    }
+
+    .sixth-fold__plus::after {
+      width: 2px;
+      height: 19px;
+    }
+
+    .sixth-fold__item.is-open .sixth-fold__plus::before {
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+
+    .sixth-fold__item.is-open .sixth-fold__plus::after {
+      transform: translate(-50%, -50%) rotate(-135deg);
+    }
+
+    .sixth-fold__number {
+      display: block;
+      color: var(--hero-brown);
+      font-family: var(--instrument-serif);
+      font-size: 78px;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      white-space: nowrap;
+    }
+
+    .sixth-fold__label {
+      display: block;
+      color: var(--hero-brown);
+      font-family: var(--instrument-serif);
+      font-size: 56px;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      white-space: nowrap;
+    }
+
+    .sixth-fold__panel {
+      width: 850px;
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition:
+        grid-template-rows 480ms cubic-bezier(.16,1,.3,1),
+        opacity 360ms ease;
+    }
+
+    .sixth-fold__item.is-open .sixth-fold__panel {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .sixth-fold__panel-clip {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .sixth-fold__panel-content {
+      width: 700px;
+      max-width: 700px;
+      margin-left: 150px;
+      padding: 4px 0 22px;
+      color: var(--hero-brown);
+      font-family: var(--argentum-light);
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1.35;
+      letter-spacing: 0;
+    }
+
+    .sixth-fold__panel-content p {
+      margin: 0;
+    }
+
+    /* Entrada recorrente dos seis tópicos, com intervalos curtos entre eles. */
+    html.js .reveal--sixth-step-1 { transition-delay: 0ms; }
+    html.js .reveal--sixth-step-2 { transition-delay: 100ms; }
+    html.js .reveal--sixth-step-3 { transition-delay: 200ms; }
+    html.js .reveal--sixth-step-4 { transition-delay: 300ms; }
+    html.js .reveal--sixth-step-5 { transition-delay: 400ms; }
+    html.js .reveal--sixth-step-6 { transition-delay: 500ms; }
+
+    @media (max-width: 1920px) and (min-width: 1101px) {
+      .sixth-fold {
+        height: 61.875vw;
+      }
+
+      .sixth-fold__title {
+        top: 7.2916667vw;
+        width: 46.875vw;
+        font-size: 4.6885417vw;
+        line-height: 4.1666667vw;
+      }
+
+      .sixth-fold__intro {
+        top: 17.2395833vw;
+        width: 35.4166667vw;
+        font-size: 1.1458333vw;
+        line-height: 1.25vw;
+      }
+
+      .sixth-fold__list {
+        top: 21.25vw;
+        left: calc(50% - 2.5vw);
+        width: 28.0208333vw;
+      }
+
+      .sixth-fold__trigger {
+        grid-template-columns: 3.75vw 4.0625vw minmax(0,1fr) 1.5625vw;
+        min-height: 5vw;
+      }
+
+      .sixth-fold__item:not(:last-child)::after {
+        left: 7.8125vw;
+      }
+
+      .sixth-fold__plus {
+        width: 1.0416667vw;
+        height: 1.0416667vw;
+        margin-left: 0;
+        margin-right: .2083333vw;
+      }
+
+      .sixth-fold__plus::before {
+        width: .9895833vw;
+        height: .1041667vw;
+      }
+
+      .sixth-fold__plus::after {
+        width: .1041667vw;
+        height: .9895833vw;
+      }
+
+      .sixth-fold__number {
+        font-size: 4.0625vw;
+      }
+
+      .sixth-fold__label {
+        font-size: 2.9166667vw;
+      }
+
+      .sixth-fold__panel {
+        width: 44.2708333vw;
+      }
+
+      .sixth-fold__panel-content {
+        width: 36.4583333vw;
+        max-width: 36.4583333vw;
+        margin-left: 7.8125vw;
+        padding: .2083333vw 0 1.1458333vw;
+        font-size: 1.0416667vw;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .sixth-fold {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 64px 0 86px;
+      }
+
+      .sixth-fold__title,
+      .sixth-fold__intro,
+      .sixth-fold__list {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+      }
+
+      .sixth-fold__title {
+        width: calc(100% - 40px);
+        max-width: 760px;
+        margin: 0 auto;
+        font-size: clamp(48px, 7vw, 78px);
+        line-height: .92;
+      }
+
+      .sixth-fold__title-line {
+        display: inline;
+        white-space: normal;
+      }
+
+      .sixth-fold__title-line::after {
+        content: " ";
+      }
+
+      .sixth-fold__intro {
+        width: calc(100% - 40px);
+        max-width: 640px;
+        margin: 22px auto 0;
+        font-size: clamp(15px, 2.1vw, 20px);
+        line-height: 1.3;
+      }
+
+      .sixth-fold__intro-line {
+        display: inline;
+        white-space: normal;
+      }
+
+      .sixth-fold__intro-line::after {
+        content: " ";
+      }
+
+      .sixth-fold__list {
+        width: min(700px, calc(100% - 40px));
+        margin: 38px auto 0;
+      }
+
+      .sixth-fold__trigger {
+        grid-template-columns: 42px 64px minmax(0,1fr) 26px;
+        min-height: 82px;
+      }
+
+      .sixth-fold__item:not(:last-child)::after {
+        left: 106px;
+      }
+
+      .sixth-fold__plus {
+        width: 18px;
+        height: 18px;
+        margin-left: 0;
+        margin-right: 4px;
+      }
+
+      .sixth-fold__plus::before { width: 17px; }
+      .sixth-fold__plus::after { height: 17px; }
+
+      .sixth-fold__number {
+        font-size: clamp(43px, 6vw, 58px);
+      }
+
+      .sixth-fold__label {
+        font-size: clamp(32px, 4.8vw, 46px);
+        white-space: normal;
+      }
+
+      .sixth-fold__panel {
+        width: 100%;
+      }
+
+      .sixth-fold__panel-content {
+        width: auto;
+        max-width: none;
+        margin-left: 106px;
+        padding: 0 0 20px;
+        font-size: clamp(15px, 2vw, 18px);
+        line-height: 1.4;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .sixth-fold {
+        padding: 50px 0 68px;
+      }
+
+      .sixth-fold__title {
+        font-size: clamp(42px, 10vw, 58px);
+      }
+
+      .sixth-fold__intro {
+        margin-top: 18px;
+      }
+
+      .sixth-fold__list {
+        width: calc(100% - 30px);
+        margin-top: 28px;
+      }
+
+      .sixth-fold__trigger {
+        grid-template-columns: 32px 48px minmax(0,1fr) 24px;
+        min-height: 72px;
+      }
+
+      .sixth-fold__item:not(:last-child)::after {
+        left: 80px;
+      }
+
+      .sixth-fold__plus {
+        width: 16px;
+        height: 16px;
+        margin-right: 4px;
+      }
+
+      .sixth-fold__plus::before { width: 15px; }
+      .sixth-fold__plus::after { height: 15px; }
+
+      .sixth-fold__number {
+        font-size: 42px;
+      }
+
+      .sixth-fold__label {
+        font-size: clamp(27px, 6.6vw, 34px);
+        line-height: 1.05;
+      }
+
+      .sixth-fold__panel-content {
+        width: auto;
+        max-width: none;
+        margin-left: 80px;
+        padding-bottom: 17px;
+        font-size: 15px;
+        line-height: 1.4;
+      }
+    }
+
+  
+    @media (prefers-reduced-motion: reduce) {
+      .sixth-fold__plus::before,
+      .sixth-fold__plus::after,
+      .sixth-fold__panel {
+        transition: none !important;
+      }
+    }
+
+  
+    /* ===== Ajustes aprovados: respiro da quinta dobra e linhas da sexta ===== */
+
+    /* Quinta dobra: espaço inferior igual ao espaço superior do título.
+       No desktop: título começa em 181px; arte dos cartões termina em 604px;
+       181px de respiro inferior resulta em 785px de altura total. */
+    .fifth-fold {
+      height: 785px;
+    }
+
+    @media (max-width: 1920px) and (min-width: 761px) {
+      .fifth-fold {
+        height: 40.8854167vw;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .fifth-fold {
+        padding-bottom: 58px;
+      }
+
+      .fifth-fold__viewport {
+        height: calc(var(--card-height) + var(--clip-overhang));
+      }
+    }
+
+    /* Sexta dobra: a lista mantém a mesma coluna inicial, mas se estende
+       até o fim da largura das descrições abertas (700px após o recuo). */
+    .sixth-fold__list {
+      left: 50%;
+      width: 850px;
+      transform: translateX(-50%);
+    }
+
+    .sixth-fold__item:not(:last-child)::after {
+      left: 150px;
+      right: 0;
+    }
+
+    .sixth-fold__trigger {
+      min-height: 96px;
+    }
+
+    .sixth-fold__panel {
+      width: 850px;
+    }
+
+    .sixth-fold__panel-content {
+      width: 700px;
+      max-width: 700px;
+      margin-left: 150px;
+    }
+
+    @media (max-width: 1920px) and (min-width: 1101px) {
+      .sixth-fold__list {
+        left: 50%;
+        width: 44.2708333vw;
+        transform: translateX(-50%);
+      }
+
+      .sixth-fold__trigger {
+        min-height: 5vw;
+      }
+
+      .sixth-fold__item:not(:last-child)::after {
+        left: 7.8125vw;
+        right: 0;
+      }
+
+      .sixth-fold__panel {
+        width: 44.2708333vw;
+      }
+
+      .sixth-fold__panel-content {
+        width: 36.4583333vw;
+        max-width: 36.4583333vw;
+        margin-left: 7.8125vw;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .sixth-fold__list {
+        left: auto;
+        width: min(700px, calc(100% - 40px));
+        margin: 38px auto 0;
+        transform: none;
+      }
+
+      .sixth-fold__trigger {
+        min-height: 98px;
+      }
+
+      .sixth-fold__item:not(:last-child)::after {
+        left: 106px;
+        right: 0;
+      }
+
+      .sixth-fold__panel {
+        width: 100%;
+      }
+
+      .sixth-fold__panel-content {
+        width: auto;
+        max-width: none;
+        margin-left: 106px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .sixth-fold__list {
+        width: calc(100% - 30px);
+        margin-top: 28px;
+      }
+
+      .sixth-fold__trigger {
+        min-height: 86px;
+      }
+
+      .sixth-fold__item:not(:last-child)::after {
+        left: 80px;
+        right: 0;
+      }
+
+      .sixth-fold__panel-content {
+        width: auto;
+        max-width: none;
+        margin-left: 80px;
+      }
+    }
+
+  
+    /* ===== Sexta dobra: número, título, linha e ícone na mesma régua ===== */
+    .sixth-fold__trigger {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr) 30px;
+      align-items: center;
+    }
+
+    .sixth-fold__number {
+      justify-self: end;
+      text-align: right;
+      margin-right: 22px;
+    }
+
+    .sixth-fold__label {
+      justify-self: start;
+      text-align: left;
+      min-width: 0;
+    }
+
+    .sixth-fold__plus {
+      justify-self: end;
+      margin: 0 4px 0 0;
+    }
+
+    .sixth-fold__item:not(:last-child)::after {
+      left: 150px;
+      right: 0;
+    }
+
+    .sixth-fold__panel {
+      width: 850px;
+    }
+
+    .sixth-fold__panel-content {
+      width: 700px;
+      max-width: 700px;
+      margin-left: 150px;
+      text-align: left;
+    }
+
+    @media (max-width: 1920px) and (min-width: 1101px) {
+      .sixth-fold__trigger {
+        grid-template-columns: 7.8125vw minmax(0, 1fr) 1.5625vw;
+      }
+
+      .sixth-fold__number {
+        margin-right: 1.1458333vw;
+      }
+
+      .sixth-fold__plus {
+        margin-right: .2083333vw;
+      }
+
+      .sixth-fold__item:not(:last-child)::after {
+        left: 7.8125vw;
+        right: 0;
+      }
+
+      .sixth-fold__panel {
+        width: 44.2708333vw;
+      }
+
+      .sixth-fold__panel-content {
+        width: 36.4583333vw;
+        max-width: 36.4583333vw;
+        margin-left: 7.8125vw;
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .sixth-fold__trigger {
+        grid-template-columns: 106px minmax(0, 1fr) 26px;
+      }
+
+      .sixth-fold__number {
+        margin-right: 16px;
+      }
+
+      .sixth-fold__plus {
+        margin-right: 2px;
+      }
+
+      .sixth-fold__item:not(:last-child)::after {
+        left: 106px;
+        right: 0;
+      }
+
+      .sixth-fold__panel {
+        width: 100%;
+      }
+
+      .sixth-fold__panel-content {
+        width: auto;
+        max-width: none;
+        margin-left: 106px;
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .sixth-fold__trigger {
+        grid-template-columns: 80px minmax(0, 1fr) 24px;
+      }
+
+      .sixth-fold__number {
+        margin-right: 12px;
+      }
+
+      .sixth-fold__plus {
+        margin-right: 0;
+      }
+
+      .sixth-fold__item:not(:last-child)::after {
+        left: 80px;
+        right: 0;
+      }
+
+      .sixth-fold__panel-content {
+        width: auto;
+        max-width: none;
+        margin-left: 80px;
+        text-align: left;
+      }
+    }
+
+  
+    /* Sexta dobra: aproxima a descrição do título quando a etapa está aberta. */
+    .sixth-fold__trigger {
+      transition: min-height 360ms cubic-bezier(.16,1,.3,1);
+    }
+
+    .sixth-fold__item.is-open .sixth-fold__trigger {
+      min-height: 104px;
+    }
+
+    .sixth-fold__panel-content {
+      padding-top: 0;
+    }
+
+    @media (max-width: 1920px) and (min-width: 1101px) {
+      .sixth-fold__item.is-open .sixth-fold__trigger {
+        min-height: 5.4166667vw;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .sixth-fold__item.is-open .sixth-fold__trigger {
+        min-height: 90px;
+      }
+
+      .sixth-fold__panel-content {
+        padding-top: 0;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .sixth-fold__item.is-open .sixth-fold__trigger {
+        min-height: 80px;
+      }
+
+      .sixth-fold__panel-content {
+        padding-top: 0;
+      }
+    }
+
+  
+    /* Espaçamento uniforme entre a quarta, quinta e sexta dobras:
+       a borda inferior do papel da quarta até o fundo vinho fica em 140px;
+       do fim do fundo vinho até o título da sexta também fica em 140px. */
+    @media (min-width: 761px) {
+      .fifth-fold {
+        margin-top: 10px;
+      }
+    }
+
+    @media (max-width: 1920px) and (min-width: 761px) {
+      .fifth-fold {
+        margin-top: .5208333vw;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .fifth-fold {
+        margin-top: clamp(24px, 6.77vw, 52px);
+      }
+    }
+
+  
+    /* Hover suave na sexta dobra: número e título sobem juntos, sem deslocar a coluna do +. */
+    .sixth-fold__number,
+    .sixth-fold__label {
+      position: relative;
+      top: 0;
+      transition: top 420ms cubic-bezier(.16,1,.3,1);
+    }
+
+    .sixth-fold__trigger:hover .sixth-fold__number,
+    .sixth-fold__trigger:hover .sixth-fold__label {
+      top: -3px;
+    }
+
+    .sixth-fold__trigger:focus-visible .sixth-fold__number,
+    .sixth-fold__trigger:focus-visible .sixth-fold__label {
+      top: -3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sixth-fold__number,
+      .sixth-fold__label {
+        transition: none !important;
+      }
+
+      .sixth-fold__trigger:hover .sixth-fold__number,
+      .sixth-fold__trigger:hover .sixth-fold__label,
+      .sixth-fold__trigger:focus-visible .sixth-fold__number,
+      .sixth-fold__trigger:focus-visible .sixth-fold__label {
+        top: 0;
+      }
+    }
+
+  
+    /*
+      SÉTIMA DOBRA — apresentação.
+      Fundo-pasta original: 1920 × 998 px. A aba superior tem aprox. 63 px
+      e sobrepõe a seção anterior; o corpo marrom começa no término da sexta dobra.
+      A seção completa (fundo, pasta, foto e texto) usa uma única animação de subida.
+      Foto original: x=320, y=6842, 483 × 536 px no PDF.
+      Título e parágrafos começam na coluna x≈827 px.
+    */
+    .about-fold {
+      position: relative;
+      width: min(100%, 1920px);
+      height: 998px;
+      margin: -63px auto 0;
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        linear-gradient(
+          to bottom,
+          var(--hero-cream) 0,
+          var(--hero-cream) 63px,
+          #50322a 63px,
+          #50322a 100%
+        );
+      container-type: inline-size;
+    }
+
+    .about-fold__folder {
+      position: absolute;
+      z-index: 0;
+      top: 0;
+      left: 0;
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: none;
+      pointer-events: none;
+    }
+
+    .about-fold__photo {
+      position: absolute;
+      z-index: 1;
+      top: 257px;
+      left: 320px;
+      display: block;
+      width: 483px;
+      height: 536px;
+      max-width: none;
+      object-fit: contain;
+      filter: drop-shadow(0 13px 14px rgba(0, 0, 0, .20));
+    }
+
+    .about-fold__copy {
+      position: absolute;
+      z-index: 1;
+      top: 225px;
+      left: 826px;
+      width: 800px;
+      color: #fbf6f0;
+    }
+
+    .about-fold__title {
+      margin: 0 0 28px;
+      color: #fbf6f0;
+      font-family: var(--instrument-serif);
+      font-size: 90.02px;
+      font-weight: 400;
+      line-height: 1.3;
+      letter-spacing: -0.04em;
+      white-space: nowrap;
+    }
+
+    .about-fold__article {
+      display: inline-block;
+      margin-right: .1em;
+    }
+
+    .about-fold__title em {
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .about-fold__paragraphs {
+      width: 800px;
+      color: #fbf6f0;
+      font-family: var(--argentum-light);
+      font-size: 24.975px;
+      font-weight: 300;
+      line-height: 30px;
+      letter-spacing: 0;
+    }
+
+    .about-fold__paragraph {
+      margin: 0 0 30px;
+    }
+
+    .about-fold__paragraph:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-fold__line {
+      display: block;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 1920px) and (min-width: 1101px) {
+      .about-fold {
+        height: 51.9791667vw;
+        margin-top: -3.28125vw;
+        background:
+          linear-gradient(
+            to bottom,
+            var(--hero-cream) 0,
+            var(--hero-cream) 3.28125vw,
+            #50322a 3.28125vw,
+            #50322a 100%
+          );
+      }
+
+      .about-fold__photo {
+        top: 13.3854167vw;
+        left: 16.6666667vw;
+        width: 25.15625vw;
+        height: 27.9166667vw;
+      }
+
+      .about-fold__copy {
+        top: 11.71875vw;
+        left: 43.0208333vw;
+        width: 41.6666667vw;
+      }
+
+      .about-fold__title {
+        margin-bottom: 1.4583333vw;
+        font-size: 4.6885417vw;
+        line-height: 1.04;
+      }
+
+      .about-fold__paragraphs {
+        width: 41.6666667vw;
+        font-size: 1.30078125vw;
+        line-height: 1.5625vw;
+      }
+
+      .about-fold__paragraph {
+        margin-bottom: 1.5625vw;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .about-fold {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        margin-top: -3.28125vw;
+        padding: 0 24px 64px;
+        overflow: hidden;
+        background:
+          linear-gradient(
+            to bottom,
+            var(--hero-cream) 0,
+            var(--hero-cream) 3.28125vw,
+            #50322a 3.28125vw,
+            #50322a 100%
+          );
+      }
+
+      .about-fold__folder {
+        width: 100%;
+        height: auto;
+      }
+
+      .about-fold__photo {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: min(56%, 360px);
+        height: auto;
+        margin: 68px auto 26px;
+      }
+
+      .about-fold__copy {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: min(800px, 100%);
+        margin: 0 auto;
+      }
+
+      .about-fold__title {
+        margin-bottom: 26px;
+        font-size: clamp(48px, 7vw, 76px);
+        line-height: 1;
+        white-space: normal;
+      }
+
+      .about-fold__paragraphs {
+        width: 100%;
+        font-size: clamp(16px, 2.1vw, 20px);
+        line-height: 1.38;
+      }
+
+      .about-fold__paragraph {
+        margin-bottom: 22px;
+      }
+
+      .about-fold__line {
+        display: inline;
+        white-space: normal;
+      }
+
+      .about-fold__line::after {
+        content: " ";
+      }
+    }
+
+    @media (max-width: 540px) {
+      .about-fold {
+        padding: 0 20px 52px;
+      }
+
+      .about-fold__photo {
+        width: min(72%, 300px);
+        margin-top: 52px;
+        margin-bottom: 22px;
+      }
+
+      .about-fold__title {
+        font-size: clamp(42px, 10vw, 56px);
+        margin-bottom: 22px;
+      }
+
+      .about-fold__paragraphs {
+        font-size: 15px;
+        line-height: 1.4;
+      }
+
+      .about-fold__paragraph {
+        margin-bottom: 18px;
+      }
+    }
+
+  
+    /* Oitava dobra — formas de pagamento. Coordenadas conferidas no PDF original. */
+    .payment-fold {
+      position: relative;
+      width: min(100%, 1920px);
+      height: 1198px;
+      margin: 0 auto;
+      overflow: visible;
+      background: var(--hero-cream);
+      color: #503228;
+      container-type: inline-size;
+    }
+
+    .payment-fold__title {
+      position: absolute;
+      top: 140px;
+      left: 50%;
+      width: 1160px;
+      max-width: calc(100% - 48px);
+      margin: 0;
+      transform: translateX(-50%);
+      color: #503228;
+      font-family: var(--instrument-serif);
+      font-size: 90.02px;
+      font-weight: 400;
+      line-height: 1.044;
+      letter-spacing: -0.04em;
+      text-align: center;
+    }
+
+    .payment-fold__title-line {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .payment-fold__intro {
+      position: absolute;
+      top: 368px;
+      left: 50%;
+      width: 800px;
+      max-width: calc(100% - 48px);
+      margin: 0;
+      transform: translateX(-50%);
+      color: #503228;
+      font-family: var(--argentum-light);
+      font-size: 24.975px;
+      font-weight: 300;
+      line-height: 30px;
+      letter-spacing: 0;
+      text-align: center;
+    }
+
+    .payment-fold__intro-line {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .payment-fold__card {
+      position: absolute;
+      left: 50%;
+      width: 698px;
+      height: 171px;
+      margin: 0;
+      padding: 0;
+      transform: translateX(-50%);
+      background: transparent;
+      isolation: isolate;
+    }
+
+    .payment-fold__card--pix { top: 527px; }
+    .payment-fold__card--card { top: 711px; }
+    .payment-fold__card--boleto { top: 895px; }
+
+    .payment-fold__card-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      pointer-events: none;
+    }
+
+    .payment-fold__icon {
+      position: absolute;
+      left: 65px;
+      top: 50%;
+      display: block;
+      height: auto;
+      object-fit: contain;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .payment-fold__icon--pix { width: 58px; }
+    .payment-fold__icon--card { width: 56px; }
+    .payment-fold__icon--boleto { width: 56px; }
+
+    .payment-fold__copy {
+      position: absolute;
+      top: 50%;
+      left: 156px;
+      width: 500px;
+      margin: 0;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .payment-fold__label {
+      position: static;
+      margin: 0;
+      color: #503228;
+      font-family: "ArgentumSansSemiBold", "Argentum Sans", Arial, sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 23px;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    .payment-fold__description {
+      position: static;
+      width: 100%;
+      margin: 0;
+      color: #503228;
+      font-family: var(--argentum-light);
+      font-size: 18px;
+      font-weight: 300;
+      line-height: 23px;
+      letter-spacing: 0;
+    }
+
+    .payment-fold__description-line {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .payment-fold__description strong {
+      color: #503228;
+      font-family: "ArgentumSansSemiBold", "Argentum Sans", Arial, sans-serif;
+      font-weight: 600;
+    }
+
+    /* Entrada escalonada no mesmo padrão suave das demais seções. */
+    html.js .payment-fold__card--delay-4 { transition-delay: 680ms; }
+
+    @media (max-width: 1920px) and (min-width: 1101px) {
+      .payment-fold {
+        height: 62.3958333vw;
+      }
+
+      .payment-fold__title {
+        top: 7.2916667vw;
+        width: 60.4166667vw;
+        font-size: 4.6885417vw;
+        line-height: 1.044;
+      }
+
+      .payment-fold__intro {
+        top: 19.1666667vw;
+        width: 41.6666667vw;
+        font-size: 1.30078125vw;
+        line-height: 1.5625vw;
+      }
+
+      .payment-fold__card {
+        width: 36.3541667vw;
+        height: 8.90625vw;
+      }
+
+      .payment-fold__card--pix { top: 27.4479167vw; }
+      .payment-fold__card--card { top: 37.03125vw; }
+      .payment-fold__card--boleto { top: 46.6145833vw; }
+
+      .payment-fold__icon {
+        left: 9.31232%;
+      }
+
+      .payment-fold__icon--pix { width: 8.30946%; }
+      .payment-fold__icon--card,
+      .payment-fold__icon--boleto { width: 8.02292%; }
+
+      .payment-fold__copy {
+        left: 22.34957%;
+        width: 72%;
+      }
+
+      .payment-fold__label {
+        font-size: .9375vw;
+        line-height: 1.1979167vw;
+      }
+
+      .payment-fold__description {
+        font-size: .9375vw;
+        line-height: 1.1979167vw;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .payment-fold {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 64px 20px 84px;
+        gap: 0;
+        overflow: hidden;
+      }
+
+      .payment-fold__title {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: min(100%, 850px);
+        max-width: 100%;
+        margin: 0 auto 28px;
+        transform: none;
+        font-size: clamp(28px, 5.3vw, 58px);
+        line-height: 1.02;
+      }
+
+      .payment-fold__title-line,
+      .payment-fold__intro-line {
+        white-space: normal;
+      }
+
+      .payment-fold__intro {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: min(100%, 790px);
+        max-width: 100%;
+        margin: 0 auto 42px;
+        transform: none;
+        font-size: clamp(15px, 2.1vw, 20px);
+        line-height: 1.35;
+      }
+
+      .payment-fold__card {
+        position: relative;
+        top: auto !important;
+        left: auto;
+        width: min(698px, 100%);
+        height: auto;
+        aspect-ratio: 698 / 171;
+        margin: 0 auto 14px;
+        transform: none;
+        flex: 0 0 auto;
+      }
+
+      .payment-fold__card:last-child {
+        margin-bottom: 0;
+      }
+
+      .payment-fold__icon {
+        left: 9.31232%;
+      }
+
+      .payment-fold__icon--pix { width: 8.30946%; }
+      .payment-fold__icon--card,
+      .payment-fold__icon--boleto { width: 8.02292%; }
+
+      .payment-fold__copy {
+        left: 22.34957%;
+        width: 72%;
+        gap: 4px;
+      }
+
+      .payment-fold__label {
+        font-size: clamp(11px, 2vw, 18px);
+        line-height: 1.2;
+      }
+
+      .payment-fold__description {
+        font-size: clamp(11px, 2vw, 18px);
+        line-height: 1.25;
+      }
+
+      .payment-fold__description-line {
+        white-space: normal;
+      }
+    }
+
+    @media (max-width: 460px) {
+      .payment-fold {
+        padding: 52px 20px 68px;
+      }
+
+      .payment-fold__title {
+        font-size: clamp(23px, 7.1vw, 30px);
+        margin-bottom: 24px;
+      }
+
+      .payment-fold__intro {
+        font-size: clamp(14px, 3.8vw, 16px);
+        margin-bottom: 34px;
+      }
+
+      .payment-fold__card {
+        margin-bottom: 12px;
+      }
+
+      .payment-fold__copy {
+        gap: 4px;
+      }
+
+      .payment-fold__label {
+        font-size: clamp(10px, 3.2vw, 13px);
+      }
+
+      .payment-fold__description {
+        font-size: clamp(10px, 3.1vw, 13px);
+        line-height: 1.17;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .payment-fold .reveal,
+      .payment-fold .reveal.is-visible {
+        transition: none;
+      }
+    }
+
+  
+    /* Mais respiro vertical entre as etapas da sexta dobra.
+       O conteúdo interno permanece centralizado na própria linha. */
+    .sixth-fold__trigger {
+      min-height: 108px;
+    }
+
+    .sixth-fold__item.is-open .sixth-fold__trigger {
+      min-height: 116px;
+    }
+
+    @media (max-width: 1920px) and (min-width: 1101px) {
+      .sixth-fold__trigger {
+        min-height: 5.625vw;
+      }
+
+      .sixth-fold__item.is-open .sixth-fold__trigger {
+        min-height: 6.0416667vw;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .sixth-fold__trigger {
+        min-height: 106px;
+      }
+
+      .sixth-fold__item.is-open .sixth-fold__trigger {
+        min-height: 114px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .sixth-fold__trigger {
+        min-height: 92px;
+      }
+
+      .sixth-fold__item.is-open .sixth-fold__trigger {
+        min-height: 100px;
+      }
+    }
+
+  
+    /* A etapa aberta mantém o espaço original entre o título e sua descrição.
+       O respiro extra fica somente entre os títulos/números das etapas fechadas. */
+    .sixth-fold__item.is-open .sixth-fold__trigger {
+      min-height: 104px;
+    }
+
+    @media (max-width: 1920px) and (min-width: 1101px) {
+      .sixth-fold__item.is-open .sixth-fold__trigger {
+        min-height: 5.4166667vw;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .sixth-fold__item.is-open .sixth-fold__trigger {
+        min-height: 90px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .sixth-fold__item.is-open .sixth-fold__trigger {
+        min-height: 80px;
+      }
+    }
+
+  
+    /* Sexta dobra — repetir o ritmo vertical aprovado na seção de pagamentos.
+       40 px entre título e subtítulo; 69 px entre subtítulo e primeira etapa.
+       A altura cresce para preservar 141 px entre a última etapa fechada e a aba da pasta. */
+    .sixth-fold {
+      height: 1309px;
+    }
+
+    .sixth-fold__intro {
+      top: 340px;
+    }
+
+    .sixth-fold__list {
+      top: 457px;
+    }
+
+    @media (max-width: 1920px) and (min-width: 1101px) {
+      .sixth-fold {
+        height: 68.1770833vw;
+      }
+
+      .sixth-fold__intro {
+        top: 17.7083333vw;
+      }
+
+      .sixth-fold__list {
+        top: 23.8020833vw;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .sixth-fold {
+        height: auto;
+      }
+
+      .sixth-fold__intro {
+        margin-top: 24px;
+      }
+
+      .sixth-fold__list {
+        margin-top: 34px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .sixth-fold__intro {
+        margin-top: 24px;
+      }
+
+      .sixth-fold__list {
+        margin-top: 34px;
+      }
+    }
+
+  
+    /* Alinha o centro do bloco completo das seis etapas ao centro do cabeçalho.
+       O deslocamento é aplicado ao grupo, sem alterar a grade interna dos tópicos. */
+    .sixth-fold__list {
+      left: calc(50% - 48px);
+    }
+
+    @media (max-width: 1920px) and (min-width: 1101px) {
+      .sixth-fold__list {
+        left: calc(50% - 2.5vw);
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .sixth-fold__list {
+        left: auto;
+      }
+    }
+
+  
+    /* Nona dobra — chamada final para iniciar o projeto. */
+    .cta-fold {
+      position: relative;
+      width: min(100%, 1920px);
+      height: 704px;
+      margin: 0 auto;
+      overflow: hidden;
+      background: #771433;
+      color: #fbf6f0;
+      text-align: center;
+      container-type: inline-size;
+    }
+
+    .cta-fold__title {
+      position: absolute;
+      top: 72px;
+      left: 50%;
+      width: min(1000px, calc(100% - 48px));
+      margin: 0;
+      transform: translateX(-50%);
+      color: #fbf6f0;
+      font-family: var(--instrument-serif);
+      font-size: 90.02px;
+      font-weight: 400;
+      line-height: .96;
+      letter-spacing: -0.04em;
+      text-align: center;
+    }
+
+    .cta-fold__title-line {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .cta-fold__title-accent {
+      color: #dceefa;
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .cta-fold__subtitle {
+      position: absolute;
+      top: 365px;
+      left: 50%;
+      width: min(1000px, calc(100% - 64px));
+      margin: 0;
+      transform: translateX(-50%);
+      color: #fbf6f0;
+      font-family: var(--argentum-light);
+      font-size: 18px;
+      font-weight: 300;
+      line-height: 28px;
+      letter-spacing: 0;
+      text-align: center;
+    }
+
+    .cta-fold__subtitle-line {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .cta-fold__subtitle strong {
+      color: inherit;
+      font-family: "ArgentumSansSemiBold", "Argentum Sans", Arial, sans-serif;
+      font-weight: 600;
+    }
+
+    .cta-fold__button {
+      position: absolute;
+      top: 520px;
+      left: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 290px;
+      height: 50px;
+      padding: 0 24px;
+      transform: translateX(-50%);
+      border: 0;
+      border-radius: 999px;
+      background: #d9ebf9;
+      color: #503228;
+      font-family: "ArgentumSansSemiBold", "Argentum Sans", Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: 0;
+      text-decoration: none;
+      text-transform: uppercase;
+      box-shadow: 0 8px 16px rgba(25, 7, 17, .18);
+      transition: transform .3s ease, box-shadow .3s ease, background-color .3s ease;
+    }
+
+    .cta-fold__button:hover,
+    .cta-fold__button:focus-visible {
+      transform: translate(-50%, -3px);
+      background: #e7f3fc;
+      box-shadow: 0 12px 20px rgba(25, 7, 17, .22);
+    }
+
+    .cta-fold__button-arrow {
+      display: inline-block;
+      font-family: Arial, sans-serif;
+      font-size: 20px;
+      line-height: .8;
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 1920px) and (min-width: 1101px) {
+      .cta-fold {
+        height: 36.6666667vw;
+      }
+
+      .cta-fold__title {
+        top: 3.75vw;
+        width: 52.0833333vw;
+        font-size: 4.6885417vw;
+      }
+
+      .cta-fold__subtitle {
+        top: 19.0104167vw;
+        width: 52.0833333vw;
+        font-size: .9375vw;
+        line-height: 1.4583333vw;
+      }
+
+      .cta-fold__button {
+        top: 27.0833333vw;
+        width: 15.1041667vw;
+        height: 2.6041667vw;
+        min-height: 42px;
+        font-size: .8333333vw;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .cta-fold {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        width: 100%;
+        height: auto;
+        min-height: 650px;
+        padding: 62px 24px 84px;
+        overflow: hidden;
+      }
+
+      .cta-fold__title,
+      .cta-fold__subtitle,
+      .cta-fold__button {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+      }
+
+      .cta-fold__title {
+        width: min(100%, 760px);
+        font-size: clamp(54px, 8vw, 82px);
+        line-height: .98;
+        margin: 0 auto 28px;
+      }
+
+      .cta-fold__title-line,
+      .cta-fold__subtitle-line {
+        white-space: normal;
+      }
+
+      .cta-fold__subtitle {
+        width: min(100%, 760px);
+        font-size: clamp(14px, 2vw, 18px);
+        line-height: 1.45;
+        margin: 0 auto;
+      }
+
+      .cta-fold__button {
+        width: 240px;
+        height: 48px;
+        margin: 48px auto 0;
+        font-size: 13px;
+      }
+
+      .cta-fold__button:hover,
+      .cta-fold__button:focus-visible {
+        transform: translateY(-3px);
+      }
+    }
+
+    @media (max-width: 540px) {
+      .cta-fold {
+        min-height: 590px;
+        padding: 54px 20px 72px;
+      }
+
+      .cta-fold__title {
+        font-size: clamp(42px, 11vw, 58px);
+        line-height: 1;
+        margin-bottom: 26px;
+      }
+
+      .cta-fold__subtitle {
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      .cta-fold__button {
+        margin-top: 38px;
+        width: 220px;
+        height: 46px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cta-fold .cta-fold__button {
+        transition: none;
+      }
+    }
+
+  
+    /* Ajustes finais da CTA: geometria alinhada ao recorte do PDF (1920 × 704). */
+    .cta-fold__title {
+      top: 132px;
+      line-height: 1.08;
+    }
+
+    .cta-fold__subtitle {
+      top: 365px;
+      line-height: 30px;
+    }
+
+    .cta-fold__button {
+      box-sizing: border-box;
+      border: 1px solid transparent;
+      box-shadow: 0 3px 8px rgba(25, 7, 17, .18);
+      transition:
+        transform 360ms cubic-bezier(.16,1,.3,1),
+        box-shadow 360ms cubic-bezier(.16,1,.3,1),
+        background-color 360ms cubic-bezier(.16,1,.3,1),
+        border-color 360ms cubic-bezier(.16,1,.3,1),
+        color 360ms cubic-bezier(.16,1,.3,1);
+    }
+
+    .cta-fold__button:hover,
+    .cta-fold__button:focus-visible {
+      transform: translateX(-50%) scale(1.035);
+      background: #c4deef;
+      border-color: #f4f0e4;
+      color: #503228;
+      box-shadow: 0 4px 10px rgba(25, 7, 17, .18);
+    }
+
+    @media (max-width: 1920px) and (min-width: 1101px) {
+      .cta-fold__title {
+        top: 6.875vw;
+        line-height: 1.08;
+      }
+
+      .cta-fold__subtitle {
+        top: 19.0104167vw;
+        line-height: 1.5625vw;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .cta-fold__title {
+        top: auto;
+        line-height: .98;
+      }
+
+      .cta-fold__subtitle {
+        top: auto;
+        line-height: 1.45;
+      }
+
+      .cta-fold__button:hover,
+      .cta-fold__button:focus-visible {
+        transform: scale(1.035);
+      }
+    }
+
+    /* Hover dos botões de ação em toda a página. */
+    .third-fold__button {
+      box-sizing: border-box;
+      border: 1px solid transparent;
+      box-shadow:
+        0 3px 8px rgba(58, 38, 35, .24),
+        0 1px 3px rgba(58, 38, 35, .12);
+      transition:
+        transform 360ms cubic-bezier(.16,1,.3,1),
+        box-shadow 360ms cubic-bezier(.16,1,.3,1),
+        background-color 360ms cubic-bezier(.16,1,.3,1),
+        border-color 360ms cubic-bezier(.16,1,.3,1),
+        color 360ms cubic-bezier(.16,1,.3,1);
+    }
+
+    .third-fold__button:hover,
+    .third-fold__button:focus-visible {
+      transform: scale(1.035);
+      background: #f4f0e4;
+      border-color: #771433;
+      color: #771433;
+      box-shadow:
+        0 4px 10px rgba(58, 38, 35, .24),
+        0 1px 3px rgba(58, 38, 35, .12);
+    }
+
+    /* Botões claros: preenchimento um pouco mais escuro, borda ainda mais clara. */
+    .fourth-fold__trigger {
+      box-sizing: border-box;
+      border: 1px solid transparent;
+    }
+
+    .fourth-fold__item:not(.is-open) .fourth-fold__trigger:hover,
+    .fourth-fold__item:not(.is-open) .fourth-fold__trigger:focus-visible {
+      transform: translateY(-2px) scale(1.012);
+      background: #c8e2f2;
+      border-color: #f4f0e4;
+      box-shadow: 0 4px 10px rgba(37, 22, 18, .16);
+    }
+
+    /* As setas já têm inversão de contraste própria; mantêm a escala aprovada. */
+    .fifth-fold__arrow {
+      transition:
+        background 360ms cubic-bezier(.16,1,.3,1),
+        border-color 360ms cubic-bezier(.16,1,.3,1),
+        transform 360ms cubic-bezier(.16,1,.3,1);
+    }
+
+    /* Os gatilhos transparentes da sexta dobra recebem apenas uma ampliação discreta. */
+    .sixth-fold__trigger {
+      transition: transform 320ms cubic-bezier(.16,1,.3,1);
+    }
+
+    .sixth-fold__trigger:hover,
+    .sixth-fold__trigger:focus-visible {
+      transform: scale(1.006);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .third-fold__button,
+      .cta-fold__button,
+      .fourth-fold__trigger,
+      .fifth-fold__arrow,
+      .sixth-fold__trigger {
+        transition: none !important;
+      }
+
+      .third-fold__button:hover,
+      .third-fold__button:focus-visible,
+      .fourth-fold__item:not(.is-open) .fourth-fold__trigger:hover,
+      .fourth-fold__item:not(.is-open) .fourth-fold__trigger:focus-visible,
+      .sixth-fold__trigger:hover,
+      .sixth-fold__trigger:focus-visible {
+        transform: none;
+      }
+
+      .cta-fold__button:hover,
+      .cta-fold__button:focus-visible {
+        transform: translateX(-50%);
+      }
+
+      .fifth-fold__arrow:hover {
+        transform: translateY(-50%);
+      }
+    }
+
+  
+    /* Hover final dos controles. A transição de cor é mais gradual (520 ms),
+       sem ficar lenta demais. A dobra 4 mantém seu comportamento original. */
+
+    .third-fold__button {
+      border: 1px solid transparent;
+      box-shadow: 0 3px 8px rgba(58, 38, 35, .18),
+                  0 1px 3px rgba(58, 38, 35, .10);
+      transition:
+        transform 520ms cubic-bezier(.16,1,.3,1),
+        background-color 520ms cubic-bezier(.16,1,.3,1),
+        border-color 520ms cubic-bezier(.16,1,.3,1),
+        color 520ms cubic-bezier(.16,1,.3,1),
+        box-shadow 520ms cubic-bezier(.16,1,.3,1);
+    }
+
+    .third-fold__button:hover,
+    .third-fold__button:focus-visible {
+      transform: scale(1.035);
+      background: var(--hero-cream);
+      border-color: #771433;
+      color: #771433;
+      box-shadow: 0 4px 9px rgba(58, 38, 35, .18),
+                  0 1px 3px rgba(58, 38, 35, .10);
+    }
+
+    .cta-fold__button {
+      border: 1px solid transparent;
+      box-shadow: 0 3px 8px rgba(25, 7, 17, .16);
+      transition:
+        transform 520ms cubic-bezier(.16,1,.3,1),
+        background-color 520ms cubic-bezier(.16,1,.3,1),
+        border-color 520ms cubic-bezier(.16,1,.3,1),
+        color 520ms cubic-bezier(.16,1,.3,1),
+        box-shadow 520ms cubic-bezier(.16,1,.3,1);
+    }
+
+    .cta-fold__button:hover,
+    .cta-fold__button:focus-visible {
+      transform: translateX(-50%) scale(1.035);
+      background: #771433;
+      border-color: #d9ebf9;
+      color: #fbf6f0;
+      box-shadow: 0 4px 9px rgba(25, 7, 17, .16);
+    }
+
+    .fifth-fold__arrow {
+      transition:
+        transform 520ms cubic-bezier(.16,1,.3,1),
+        background-color 520ms cubic-bezier(.16,1,.3,1),
+        border-color 520ms cubic-bezier(.16,1,.3,1),
+        color 520ms cubic-bezier(.16,1,.3,1);
+    }
+
+    .fifth-fold__arrow:hover,
+    .fifth-fold__arrow:focus-visible {
+      background: #771433;
+      border-color: rgba(251,246,240,.72);
+      color: #fbf6f0;
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    /* A lista da dobra 6 é um conjunto de controles transparentes.
+       O preenchimento coincide com o fundo da seção; o contorno usa a cor original do texto. */
+    .sixth-fold__trigger {
+      outline: 1px solid transparent;
+      outline-offset: 0;
+      border-radius: 2px;
+      transition:
+        transform 520ms cubic-bezier(.16,1,.3,1),
+        background-color 520ms cubic-bezier(.16,1,.3,1),
+        outline-color 520ms cubic-bezier(.16,1,.3,1);
+    }
+
+    .sixth-fold__trigger:hover,
+    .sixth-fold__trigger:focus-visible {
+      background: var(--hero-cream);
+      outline-color: var(--hero-brown);
+      transform: scale(1.006);
+    }
+
+    /* Restaura o hover aprovado dos tópicos da dobra 4, sem a nova inversão de cor. */
+    .fourth-fold__trigger {
+      border: 0;
+      background: #dceefa;
+    }
+
+    .fourth-fold__item:not(.is-open) .fourth-fold__trigger:hover,
+    .fourth-fold__item:not(.is-open) .fourth-fold__trigger:focus-visible {
+      transform: translateY(-2px);
+      background: #dceefa;
+      border: 0;
+      box-shadow: 0 9px 18px rgba(37, 22, 18, .16);
+    }
+
+    @media (max-width: 1100px) {
+      .cta-fold__button:hover,
+      .cta-fold__button:focus-visible {
+        transform: scale(1.035);
+      }
+
+      .fifth-fold__arrow:hover,
+      .fifth-fold__arrow:focus-visible {
+        transform: translateY(-50%) scale(1.08);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .third-fold__button,
+      .cta-fold__button,
+      .fifth-fold__arrow,
+      .sixth-fold__trigger {
+        transition: none !important;
+      }
+
+      .third-fold__button:hover,
+      .third-fold__button:focus-visible,
+      .cta-fold__button:hover,
+      .cta-fold__button:focus-visible,
+      .fifth-fold__arrow:hover,
+      .fifth-fold__arrow:focus-visible,
+      .sixth-fold__trigger:hover,
+      .sixth-fold__trigger:focus-visible {
+        transform: none;
+      }
+    }
+
+  
+    /* Refinamento final de hover — transição cromática mais delicada nas dobras 3 e 9. */
+    .third-fold__button {
+      transition:
+        transform 520ms cubic-bezier(.16,1,.3,1),
+        box-shadow 520ms cubic-bezier(.16,1,.3,1),
+        background-color 760ms ease-in-out,
+        border-color 760ms ease-in-out,
+        color 760ms ease-in-out;
+    }
+
+    .cta-fold__button {
+      transition:
+        transform 520ms cubic-bezier(.16,1,.3,1),
+        box-shadow 520ms cubic-bezier(.16,1,.3,1),
+        background-color 760ms ease-in-out,
+        border-color 760ms ease-in-out,
+        color 760ms ease-in-out;
+    }
+
+    /* Dobra 4: mantém o hover original, com discreto escurecimento do azul. */
+    .fourth-fold__trigger {
+      background-color: #dceefa;
+      border: 0;
+      transition:
+        background-color 420ms ease,
+        box-shadow 520ms cubic-bezier(.16,1,.3,1),
+        transform 520ms cubic-bezier(.16,1,.3,1),
+        border-radius 420ms cubic-bezier(.16,1,.3,1);
+    }
+
+    .fourth-fold__item:not(.is-open) .fourth-fold__trigger:hover,
+    .fourth-fold__item:not(.is-open) .fourth-fold__trigger:focus-visible {
+      transform: translateY(-2px);
+      background-color: #d4e8f4;
+      border: 0;
+      box-shadow: 0 9px 18px rgba(37, 22, 18, .16);
+    }
+
+    /* Dobra 6: remove o retângulo/contorno e restaura o movimento dos textos. */
+    .sixth-fold__trigger {
+      background: transparent !important;
+      outline: none !important;
+      transform: none !important;
+      border-radius: 0;
+      transition: none;
+    }
+
+    .sixth-fold__number,
+    .sixth-fold__label {
+      position: relative;
+      top: 0;
+      transition: top 420ms cubic-bezier(.16,1,.3,1);
+    }
+
+    .sixth-fold__trigger:hover .sixth-fold__number,
+    .sixth-fold__trigger:hover .sixth-fold__label,
+    .sixth-fold__trigger:focus-visible .sixth-fold__number,
+    .sixth-fold__trigger:focus-visible .sixth-fold__label {
+      top: -3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .third-fold__button,
+      .cta-fold__button,
+      .fourth-fold__trigger,
+      .sixth-fold__number,
+      .sixth-fold__label {
+        transition: none !important;
+      }
+
+      .sixth-fold__trigger:hover .sixth-fold__number,
+      .sixth-fold__trigger:hover .sixth-fold__label,
+      .sixth-fold__trigger:focus-visible .sixth-fold__number,
+      .sixth-fold__trigger:focus-visible .sixth-fold__label {
+        top: 0;
+      }
+    }
+
+  
+    /* Dobra 4: escurecimento azul um pouco mais perceptível, sem perder suavidade. */
+    .fourth-fold__item:not(.is-open) .fourth-fold__trigger:hover,
+    .fourth-fold__item:not(.is-open) .fourth-fold__trigger:focus-visible {
+      background-color: #cfe5f3;
+      transition:
+        background-color 520ms ease-in-out,
+        box-shadow 520ms cubic-bezier(.16,1,.3,1),
+        transform 520ms cubic-bezier(.16,1,.3,1);
+    }
+
+    /* Dobra 7: a seção inteira continua subindo como uma única pasta.
+       Foto e cópia recebem movimentos internos coordenados pela visibilidade do pai,
+       sem observadores individuais e sem interferir no fundo marrom. */
+    html.js .about-fold .about-fold__photo {
+      opacity: 0;
+      transform: translateX(-64px);
+      transition:
+        opacity 1.7s cubic-bezier(.16,1,.3,1) 100ms,
+        transform 1.7s cubic-bezier(.16,1,.3,1) 100ms;
+      will-change: opacity, transform;
+    }
+
+    html.js .about-fold.is-visible .about-fold__photo {
+      opacity: 1;
+      transform: translateX(0);
+      will-change: auto;
+    }
+
+    html.js .about-fold .about-fold__copy {
+      opacity: 0;
+      transform: translateY(28px);
+      transition:
+        opacity 1.65s cubic-bezier(.16,1,.3,1) 260ms,
+        transform 1.65s cubic-bezier(.16,1,.3,1) 260ms;
+      will-change: opacity, transform;
+    }
+
+    html.js .about-fold.is-visible .about-fold__copy {
+      opacity: 1;
+      transform: translateY(0);
+      will-change: auto;
+    }
+
+    @media (max-width: 1100px) {
+      html.js .about-fold .about-fold__photo {
+        transform: translateX(-42px);
+      }
+
+      html.js .about-fold.is-visible .about-fold__photo {
+        transform: translateX(0);
+      }
+
+      html.js .about-fold .about-fold__copy {
+        transform: translateY(24px);
+      }
+
+      html.js .about-fold.is-visible .about-fold__copy {
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fourth-fold__item:not(.is-open) .fourth-fold__trigger:hover,
+      .fourth-fold__item:not(.is-open) .fourth-fold__trigger:focus-visible {
+        transition: none;
+      }
+
+      html.js .about-fold .about-fold__photo,
+      html.js .about-fold.is-visible .about-fold__photo,
+      html.js .about-fold .about-fold__copy,
+      html.js .about-fold.is-visible .about-fold__copy {
+        opacity: 1;
+        transform: none;
+        transition: none;
+        will-change: auto;
+      }
+    }
+
+  
+    /* Dobra 9: sobe sobre a seção de pagamentos, no mesmo padrão da carta da dobra 2. */
+    .cta-fold {
+      position: relative;
+      z-index: 4;
+      margin: -64px auto 0;
+    }
+
+    @media (max-width: 1920px) and (min-width: 1101px) {
+      .cta-fold {
+        margin-top: -3.3333333vw;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .cta-fold {
+        margin-top: -32px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .cta-fold {
+        margin-top: -24px;
+      }
+    }
+
+    /* Texto e botão entram depois da subida do fundo vinho.
+       O estado é controlado pela própria seção, sem novos observadores. */
+    html.js .cta-fold .cta-fold__title,
+    html.js .cta-fold .cta-fold__subtitle,
+    html.js .cta-fold .cta-fold__button {
+      opacity: 0;
+      translate: 0 28px;
+      transition:
+        opacity 1.55s cubic-bezier(.16,1,.3,1),
+        translate 1.55s cubic-bezier(.16,1,.3,1);
+      will-change: opacity, translate;
+    }
+
+    html.js .cta-fold .cta-fold__title {
+      transition-delay: 120ms;
+    }
+
+    html.js .cta-fold .cta-fold__subtitle {
+      transition-delay: 260ms;
+    }
+
+    html.js .cta-fold .cta-fold__button {
+      transition-delay: 420ms;
+    }
+
+    html.js .cta-fold.is-visible .cta-fold__title,
+    html.js .cta-fold.is-visible .cta-fold__subtitle,
+    html.js .cta-fold.is-visible .cta-fold__button {
+      opacity: 1;
+      translate: 0 0;
+      will-change: auto;
+    }
+
+    /* Dobra 4: azul um pouco mais escuro e perceptível no hover. */
+    .fourth-fold__item:not(.is-open) .fourth-fold__trigger:hover,
+    .fourth-fold__item:not(.is-open) .fourth-fold__trigger:focus-visible {
+      background-color: #c6e0ef;
+    }
+
+    /* Dobra 3: botões com a mesma dimensão do CTA, mantendo o estilo e a transição da dobra 9. */
+    .third-fold__button {
+      width: 290px;
+      height: 50px;
+      min-height: 50px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      box-sizing: border-box;
+      box-shadow: 0 3px 8px rgba(25, 7, 17, .16);
+      transition:
+        transform 520ms cubic-bezier(.16,1,.3,1),
+        box-shadow 520ms cubic-bezier(.16,1,.3,1),
+        background-color 760ms ease-in-out,
+        border-color 760ms ease-in-out,
+        color 760ms ease-in-out;
+    }
+
+    .third-fold__button:hover,
+    .third-fold__button:focus-visible {
+      transform: scale(1.035);
+      background: var(--hero-cream);
+      border-color: #771433;
+      color: #771433;
+      box-shadow: 0 4px 9px rgba(25, 7, 17, .16);
+    }
+
+    @media (max-width: 1920px) and (min-width: 1101px) {
+      .third-fold__button {
+        width: 15.1041667vw;
+        height: 2.6041667vw;
+        min-height: 42px;
+        border-radius: 999px;
+        font-size: .8333333vw;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .third-fold__button {
+        width: 240px;
+        height: 48px;
+        min-height: 48px;
+        border-radius: 999px;
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .third-fold__button {
+        width: 220px;
+        height: 46px;
+        min-height: 46px;
+        font-size: 13px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html.js .cta-fold .cta-fold__title,
+      html.js .cta-fold .cta-fold__subtitle,
+      html.js .cta-fold .cta-fold__button {
+        opacity: 1;
+        translate: none;
+        transition: none;
+        will-change: auto;
+      }
+
+      .third-fold__button {
+        transition: none !important;
+      }
+    }
+
+  
+    /* Dobra 3 → dobra 4: recuperar o respiro visual após a ampliação dos botões.
+       Apenas a entrada da quarta dobra desce 12 px; dimensões e demais intervalos seguem iguais. */
+    .fourth-fold {
+      margin-top: -76px;
+    }
+
+    @media (max-width: 1920px) and (min-width: 1101px) {
+      .fourth-fold {
+        margin-top: -3.9583333vw;
+      }
+    }
+
+    /* Dobra 3 e dobra 9: apenas as cores mudam mais gradualmente.
+       O movimento de escala continua com a duração anterior. */
+    .third-fold__button {
+      transition:
+        transform 520ms cubic-bezier(.16,1,.3,1),
+        box-shadow 520ms cubic-bezier(.16,1,.3,1),
+        background-color 1000ms ease-in-out,
+        border-color 1000ms ease-in-out,
+        color 1000ms ease-in-out;
+    }
+
+    .cta-fold__button {
+      transition:
+        transform 520ms cubic-bezier(.16,1,.3,1),
+        box-shadow 520ms cubic-bezier(.16,1,.3,1),
+        background-color 1000ms ease-in-out,
+        border-color 1000ms ease-in-out,
+        color 1000ms ease-in-out;
+    }
+
+  
+    /* Transição cromática mais longa para ficar claramente gradual. */
+    .third-fold__button,
+    .cta-fold__button {
+      transition:
+        transform 520ms cubic-bezier(.16,1,.3,1),
+        box-shadow 520ms cubic-bezier(.16,1,.3,1),
+        background-color 1800ms ease-in-out,
+        border-color 1800ms ease-in-out,
+        color 1800ms ease-in-out;
+    }
+
+  
+    /*
+      Transição cromática definitiva dos botões das dobras 3 e 9.
+      A especificidade maior também preserva a entrada do botão da dobra 9
+      (opacity/translate) e impede que regras genéricas zerem a transição de cor.
+    */
+    .third-fold .third-fold__button {
+      transition-property: transform, box-shadow, background-color, border-color, color !important;
+      transition-duration: 520ms, 520ms, 2400ms, 2400ms, 2400ms !important;
+      transition-timing-function:
+        cubic-bezier(.16,1,.3,1),
+        cubic-bezier(.16,1,.3,1),
+        ease-in-out,
+        ease-in-out,
+        ease-in-out !important;
+      transition-delay: 0ms, 0ms, 0ms, 0ms, 0ms !important;
+    }
+
+    .third-fold .third-fold__button:hover,
+    .third-fold .third-fold__button:focus-visible {
+      background-color: var(--hero-cream);
+      border-color: #771433;
+      color: #771433;
+    }
+
+    .cta-fold .cta-fold__button {
+      transition-property:
+        opacity, translate, transform, box-shadow, background-color, border-color, color !important;
+      transition-duration:
+        1550ms, 1550ms, 520ms, 520ms, 2400ms, 2400ms, 2400ms !important;
+      transition-timing-function:
+        cubic-bezier(.16,1,.3,1),
+        cubic-bezier(.16,1,.3,1),
+        cubic-bezier(.16,1,.3,1),
+        cubic-bezier(.16,1,.3,1),
+        ease-in-out,
+        ease-in-out,
+        ease-in-out !important;
+      /* Apenas a entrada aguarda sua vez; o hover cromático começa imediatamente. */
+      transition-delay: 420ms, 420ms, 0ms, 0ms, 0ms, 0ms, 0ms !important;
+    }
+
+    .cta-fold .cta-fold__button:hover,
+    .cta-fold .cta-fold__button:focus-visible {
+      background-color: #771433;
+      border-color: #d9ebf9;
+      color: #fbf6f0;
+    }
+
+    /* Preferência de movimento reduzido: mantém a transição de cor, sem animar escala/entrada. */
+    @media (prefers-reduced-motion: reduce) {
+      .third-fold .third-fold__button,
+      .cta-fold .cta-fold__button {
+        transition-property: background-color, border-color, color !important;
+        transition-duration: 2400ms, 2400ms, 2400ms !important;
+        transition-timing-function: ease-in-out, ease-in-out, ease-in-out !important;
+        transition-delay: 0ms, 0ms, 0ms !important;
+      }
+    }
+
+  
+    /* Transição de cor gradual aplicada exclusivamente aos botões das dobras 3 e 9. */
+    .third-fold .third-fold__button {
+      transition-property: transform, box-shadow, background-color, border-color, color !important;
+      transition-duration: 520ms, 520ms, 700ms, 700ms, 700ms !important;
+      transition-timing-function:
+        cubic-bezier(.16,1,.3,1),
+        cubic-bezier(.16,1,.3,1),
+        ease-in-out,
+        ease-in-out,
+        ease-in-out !important;
+      transition-delay: 0ms, 0ms, 0ms, 0ms, 0ms !important;
+    }
+
+    .cta-fold .cta-fold__button {
+      transition-property: opacity, translate, transform, box-shadow, background-color, border-color, color !important;
+      transition-duration: 1550ms, 1550ms, 520ms, 520ms, 700ms, 700ms, 700ms !important;
+      transition-timing-function:
+        cubic-bezier(.16,1,.3,1),
+        cubic-bezier(.16,1,.3,1),
+        cubic-bezier(.16,1,.3,1),
+        cubic-bezier(.16,1,.3,1),
+        ease-in-out,
+        ease-in-out,
+        ease-in-out !important;
+      transition-delay: 420ms, 420ms, 0ms, 0ms, 0ms, 0ms, 0ms !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .third-fold .third-fold__button,
+      .cta-fold .cta-fold__button {
+        transition-property: background-color, border-color, color !important;
+        transition-duration: 700ms, 700ms, 700ms !important;
+        transition-timing-function: ease-in-out, ease-in-out, ease-in-out !important;
+        transition-delay: 0ms, 0ms, 0ms !important;
+      }
+    }
+
+  
+    /* Dobras 7 e 9: entrada sem crescimento/zoom.
+       Mantém a subida e o fade, mas preserva a escala integral da seção
+       durante toda a animação para não parecer que as bordas estão sendo cortadas. */
+    html.js .about-fold.reveal--paper,
+    html.js .cta-fold.reveal--paper {
+      scale: 1;
+      transition:
+        opacity 1.85s cubic-bezier(.16,1,.3,1),
+        translate 1.85s cubic-bezier(.16,1,.3,1);
+    }
+
+    html.js .about-fold.reveal--paper.is-visible,
+    html.js .cta-fold.reveal--paper.is-visible {
+      scale: 1;
+    }
+
+
+    /* Dobra 2: alinhamento central aplicado linha a linha nos dois parágrafos. */
+    .second-fold__copy {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .second-fold__paragraph {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      text-align: center;
+    }
+
+    .second-fold__copy-line {
+      display: block;
+      width: max-content;
+      max-width: 100%;
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    /* Dobras 8 e 9: compartilham um palco para a sobreposição.
+       A dobra 8 fica presa pelo limite inferior da tela quando seus cards
+       chegam à área visível; a dobra 9 então desliza por cima dela. */
+    .payment-cta-stack {
+      position: relative;
+      isolation: isolate;
+      width: 100%;
+      overflow: visible;
+    }
+
+    @media (max-width: 1920px) and (min-width: 1101px) {
+      .payment-fold {
+        position: sticky;
+        top: calc(100vh - 62.3958333vw);
+        bottom: auto;
+        z-index: 1;
+      }
+
+      .cta-fold {
+        position: relative;
+        z-index: 4;
+      }
+    }
+
+    @media (min-width: 1921px) {
+      .payment-fold {
+        position: sticky;
+        top: calc(100vh - 1198px);
+        bottom: auto;
+        z-index: 1;
+      }
+
+      .cta-fold {
+        position: relative;
+        z-index: 4;
+      }
+    }
+
+
+    /* Pausa entre as dobras 8 e 9:
+       depois que o título, o texto e os três cards da dobra 8 já estão
+       dentro da viewport, mantém a composição visível por mais um trecho
+       de rolagem. Só depois a dobra 9 começa a subir por cima dela. */
+    .payment-fold__hold {
+      display: none;
+    }
+
+    @media (min-width: 1101px) {
+      .payment-fold__hold {
+        display: block;
+        width: 100%;
+        height: clamp(180px, 16.6666667vw, 320px);
+        pointer-events: none;
+      }
+    }
+
+    @media (min-width: 1921px) {
+      .payment-fold__hold {
+        height: 320px;
+      }
+    }
+
+
+    /* Dobra 9 flutuante: apenas acabamento visual.
+       As regras de sobreposição e a pausa da dobra 8 permanecem intocadas. */
+    @media (min-width: 1101px) {
+      .cta-fold {
+        width: calc(100% - 64px);
+        max-width: 1840px;
+        border-radius: 28px;
+        box-shadow: 0 18px 42px rgba(43, 20, 28, .20);
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .cta-fold {
+        width: calc(100% - 32px);
+        border-radius: 22px;
+        box-shadow: 0 14px 32px rgba(43, 20, 28, .18);
+      }
+    }
+
+    @media (max-width: 540px) {
+      .cta-fold {
+        width: calc(100% - 24px);
+        border-radius: 18px;
+      }
+    }
+
+    /* DÉCIMA DOBRA — perguntas frequentes */
+    .faq-fold {
+      position: relative;
+      width: min(100%, 1920px);
+      min-height: 766px;
+      margin: 0 auto;
+      padding: 160px 24px 96px;
+      background: #f5f2e3;
+      color: #503228;
+    }
+
+    .faq-fold__layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 72px;
+      align-items: start;
+      width: min(100%, 1452px);
+      margin: 0 auto;
+    }
+
+    .faq-fold__title {
+      margin: 0 0 24px;
+      color: #503228;
+      font-family: var(--argentum-light);
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    .faq-fold__list {
+      width: 100%;
+      border-top: 1px solid rgba(80, 50, 40, .22);
+    }
+
+    .faq-fold__item {
+      width: 100%;
+      margin: 0;
+      border-bottom: 1px solid rgba(80, 50, 40, .22);
+    }
+
+    .faq-fold__trigger {
+      display: grid;
+      grid-template-columns: 12px minmax(0, 1fr);
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 53px;
+      padding: 10px 0;
+      border: 0;
+      background: transparent;
+      color: #503228;
+      font-family: var(--argentum-light);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.3;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .faq-fold__chevron {
+      display: block;
+      width: 7px;
+      height: 7px;
+      margin: -4px 0 0 2px;
+      border-right: 1.5px solid #503228;
+      border-bottom: 1.5px solid #503228;
+      transform: rotate(45deg);
+      transition: transform 300ms cubic-bezier(.16,1,.3,1), margin 300ms ease;
+    }
+
+    .faq-fold__item.is-open .faq-fold__chevron {
+      margin-top: 4px;
+      transform: rotate(225deg);
+    }
+
+    .faq-fold__trigger:focus-visible {
+      outline: 2px solid #8aaec4;
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    .faq-fold__panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition:
+        grid-template-rows 420ms cubic-bezier(.22,.61,.36,1),
+        opacity 300ms ease;
+    }
+
+    .faq-fold__panel-inner {
+      min-height: 0;
+      overflow: hidden;
+      padding: 0 22px;
+      color: rgba(80, 50, 40, .82);
+      font-family: var(--argentum-light);
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.5;
+      transition: padding 360ms ease;
+    }
+
+    .faq-fold__panel-inner p { margin: 0; }
+
+    .faq-fold__answer-placeholder {
+      color: rgba(80, 50, 40, .56);
+      font-style: italic;
+    }
+
+    .faq-fold__item.is-open .faq-fold__panel {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .faq-fold__item.is-open .faq-fold__panel-inner {
+      padding: 0 22px 18px;
+    }
+
+    .faq-fold__contact {
+      width: 320px;
+      min-height: 258px;
+      margin-top: 66px;
+      padding: 22px;
+      border: 1px solid rgba(80, 50, 40, .34);
+      border-radius: 22px;
+      background: rgba(255, 252, 242, .28);
+      box-shadow: 8px 8px 0 #dceefa;
+    }
+
+    .faq-fold__contact-icon {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      margin-bottom: 20px;
+      border-radius: 50%;
+      background: #4d8066;
+      color: #fffdf6;
+    }
+
+    .faq-fold__contact-icon svg { display: block; width: 23px; height: 23px; }
+
+    .faq-fold__contact-title {
+      margin: 0 0 12px;
+      color: #503228;
+      font-family: var(--argentum-light);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .faq-fold__contact-copy {
+      margin: 0 0 18px;
+      color: rgba(80, 50, 40, .78);
+      font-family: var(--argentum-light);
+      font-size: 15px;
+      line-height: 1.4;
+    }
+
+    .faq-fold__contact-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 999px;
+      background: #f8dfa3;
+      color: #503228;
+      box-shadow: 0 4px 9px rgba(73, 48, 31, .13);
+      font-family: var(--argentum-light);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .03em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: transform 280ms ease, background-color 280ms ease, box-shadow 280ms ease;
+    }
+
+    .faq-fold__contact-button:hover,
+    .faq-fold__contact-button:focus-visible {
+      transform: translateY(-2px);
+      background: #f5d68d;
+      box-shadow: 0 6px 12px rgba(73, 48, 31, .17);
+    }
+
+    .faq-fold__contact-button span:last-child {
+      font-family: Arial, sans-serif;
+      font-size: 18px;
+      line-height: .8;
+    }
+
+    /* RODAPÉ */
+    .site-footer {
+      position: relative;
+      width: min(100%, 1920px);
+      min-height: 370px;
+      margin: 0 auto;
+      padding: 72px 24px 24px;
+      background: #35231f;
+      color: #f5f2e3;
+    }
+
+    .site-footer__main {
+      display: grid;
+      grid-template-columns: minmax(250px, 1.35fr) minmax(140px, .62fr) minmax(150px, .7fr) minmax(280px, 1.25fr);
+      gap: 46px;
+      width: min(100%, 1452px);
+      margin: 0 auto;
+    }
+
+    .site-footer__brand-logo {
+      display: block;
+      width: 238px;
+      max-width: 100%;
+      height: auto;
+      margin: 0 0 18px;
+      filter: brightness(0) invert(1);
+      opacity: .92;
+    }
+
+    .site-footer__tagline {
+      margin: 0;
+      color: rgba(245, 242, 227, .78);
+      font-family: var(--instrument-serif);
+      font-size: 21px;
+      font-style: italic;
+      line-height: 1.15;
+    }
+
+    .site-footer__column-title {
+      margin: 0 0 18px;
+      color: #f4f1e2;
+      font-family: var(--argentum-light);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .site-footer__links {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .site-footer__links a,
+    .site-footer__links span {
+      color: rgba(245, 242, 227, .84);
+      font-family: var(--argentum-light);
+      font-size: 14px;
+      line-height: 1.2;
+      text-decoration: none;
+      transition: color 220ms ease;
+    }
+
+    .site-footer__links a:hover,
+    .site-footer__links a:focus-visible { color: #dceefa; }
+
+    .site-footer__conversation-title {
+      margin: -8px 0 12px;
+      color: #f5f2e3;
+      font-family: var(--instrument-serif);
+      font-size: 34px;
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    .site-footer__conversation-copy {
+      max-width: 350px;
+      margin: 0 0 16px;
+      color: rgba(245, 242, 227, .76);
+      font-family: var(--argentum-light);
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .site-footer__conversation-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(245, 242, 227, .55);
+      color: #f5f2e3;
+      font-family: var(--argentum-light);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .site-footer__bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      width: min(100%, 1452px);
+      margin: 54px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid rgba(245, 242, 227, .24);
+      color: rgba(245, 242, 227, .65);
+      font-family: var(--argentum-light);
+      font-size: 11px;
+      line-height: 1.3;
+    }
+
+    .site-footer__bottom p { margin: 0; }
+
+    .site-footer__top-link {
+      color: rgba(245, 242, 227, .72);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .site-footer__top-link:hover,
+    .site-footer__top-link:focus-visible { color: #dceefa; }
+
+    .floating-contact {
+      position: fixed;
+      right: 26px;
+      bottom: 24px;
+      z-index: 20;
+      display: grid;
+      place-items: center;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #4d8066;
+      color: #fffdf6;
+      box-shadow: 0 5px 14px rgba(25, 20, 15, .2);
+      text-decoration: none;
+      transition: transform 250ms ease, box-shadow 250ms ease;
+    }
+
+    .floating-contact:hover,
+    .floating-contact:focus-visible {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(25, 20, 15, .24);
+    }
+
+    .floating-contact svg { display: block; width: 29px; height: 29px; }
+
+    @media (max-width: 1100px) {
+      .faq-fold { min-height: 0; padding: 84px 32px 88px; }
+      .faq-fold__layout { grid-template-columns: 1fr; gap: 42px; max-width: 800px; }
+      .faq-fold__title { font-size: clamp(25px, 3.2vw, 30px); }
+      .faq-fold__trigger { font-size: clamp(15px, 1.8vw, 18px); }
+      .faq-fold__contact { width: min(100%, 420px); min-height: 0; margin: 0 auto; }
+      .site-footer { padding: 60px 32px 24px; }
+      .site-footer__main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 36px; max-width: 800px; }
+      .site-footer__bottom { max-width: 800px; margin-top: 44px; }
+    }
+
+    @media (max-width: 540px) {
+      .faq-fold { padding: 60px 20px 68px; }
+      .faq-fold__layout { gap: 36px; }
+      .faq-fold__title { margin-bottom: 18px; font-size: 24px; }
+      .faq-fold__trigger { grid-template-columns: 10px minmax(0, 1fr); gap: 8px; min-height: 58px; font-size: 14px; }
+      .faq-fold__panel-inner { font-size: 12px; }
+      .faq-fold__contact { padding: 20px; border-radius: 18px; }
+      .site-footer { padding: 48px 22px 22px; }
+      .site-footer__main { grid-template-columns: 1fr 1fr; gap: 36px 22px; }
+      .site-footer__brand, .site-footer__conversation { grid-column: 1 / -1; }
+      .site-footer__brand-logo { width: 200px; }
+      .site-footer__conversation-title { font-size: 30px; }
+      .site-footer__bottom { align-items: flex-start; flex-direction: column; gap: 14px; margin-top: 36px; }
+      .floating-contact { right: 16px; bottom: 16px; width: 48px; height: 48px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .faq-fold__chevron, .faq-fold__contact-button, .site-footer__links a, .floating-contact {
+        transition: none !important;
+      }
+    }
+
+    .faq-fold__question-heading {
+      margin: 0;
+      font-size: inherit;
+      font-weight: inherit;
+      line-height: inherit;
+    }
+
+
+    /* Ícone enviado para o botão flutuante: máscara clara da paleta.
+       O fundo verde original do botão permanece inalterado. */
+    .floating-contact__icon {
+      display: block;
+      width: 30px;
+      height: 30px;
+      background-color: #f5f2e3;
+      -webkit-mask-image: url("data:image/webp;base64,UklGRrwkAABXRUJQVlA4WAoAAAAwAAAA/wEA/wEASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZBTFBIyiAAAAEkgmybzV97P0NETADTsmSog6BeawCAPVdSPWfAYQmCIDgCRURyK+6RoaSGMxP3pWGhDcOGYV0H7tO4KTlPS8WWxz2udkPLgaPEvVIhFwoukCHrnPM9P1pynud9389fNyImwBq27efcaL+ZdGJjG9V2g3dd2+5ata3keGvbblDbVty1vbUdldF/nu/X/H//zxExAfB////f3p6BDSLbxsbGxsbFd46NjYwMDwz0edTl26TbkIkzFq/ZnnUm7z4+7LJrx3evXTbnzaSBXaMDHhmF9kiatmL76SJ0/6ITW9LfHBYb/OjGo9XYBeuOlyL9sjPbP36hg8+jlcAeKbascmT25jZrUqzlEUjT5xbuvot8Vx1f/Uob0yMLc2xKxlUUYVmWdVDwI4eggfP3laNItXNfjm/+yMC736KzGgr5xspRwfpfZLK9BEXuyrbGe+p33vHWbJTBsszU5npcyMQd5SiRp2Y019cCk7ZVo3TmpvfQy2onbatCSf09vYf+VWvs1kqU2gvzYvQsQ5/vK1CCs17006nCUnNQlsvt8QbdyRhvr0ap/i01VFdqOOMqynf1xgFGncjQd5sTJf3ia746kGfiryjzxenhOo9/yjWU/Wp7Fx2nkbUIlTA7yazPdPjegcqYM9FTf+n5E6rl1Qme+krnbaieV1Ms+klLu4ZKeiXFoo80z3Chsl5JNusf0d+4UGkvjTPqGw2+cqDyZvfUMTxTSlCJtzXRKwb9jqpcnR6gR7Tbiyp9N8WsN9RJd6Jin0/QFTynFKOCb4nQD+IuopqXTjbpAwHpLlT24x30gEHXUeUd6X6qF7YOVT+3r9IZku6hDmgPUbfoPSh8Z2FhYYXw8PYYRTNOqUDRFl88tH31J+8nD+vVNjKyXmCgCf6yVmBgZOTjPYa88M6CzzfuPX1LNIjf1VaxsJ0ozorcTFtqYmxtcF9LZHxSqi0z1ykMvBanXsPvoRDv7Fr4Yoc6QNfScuS8zbmaCND1gada+X2F7FefWDOlXz3g0a/T+IW7S7hDPNZcpTpeRN5LMtPivYFbU4sk21mNNaxINaqSaZoDGb+06uXmBmA7ZND8PRV8Ie4IU6OI/cj2nW/GhQL/Pv0XnmMLb/dToQFFyLPz8MxORhDmYy/ZC3lC1zSD6hjTXMjx3YwxwSBaU5c55zlC3Fpbbfw3IcNFGYM8QdAt0rIZwkutVaZ1DrL7wD7IE4QemZLFDla8qC5jHiCzZd8O9QIJjJl5mRnETz3UxGxFZrOTa4EsGnvYHvCCR8JVJGwfsnp/aVuQy6A3TrCC+d3Vo20ecpr1nA9IaOyy+4xg5SjVeLoE+Sxd3Bxk1e+NHD5Qe18txlcjmwVpdUBmjYMy2UBc6aEOhjRk82KKN0hvu4xqLnBXbVXwsiOXu/obQIobWu8zgafD1SD4APKo2duCPAfOLuYBb8aqQJPfkMfM9iDXtVLvs4BlQ+Sv211kcWdHkO86C0o5QOcE2etVghxmxYGc10krZgC1t+VuYAUyeKA3yHuozUkPcYbMjahG+teTDCD1j/+XAfzQIG1jHUj+gdUPpD/+DD1cYZS0iS6krtkjQAU9km+Tw2/MUjZFQ+qHu4Aq1vnUQQ3tHhKWhtQLkgygkG1+pYbbvaTrQySurQoCtTRNLiWGu7wlaxYS/70vqGf9jcTwR4tUTUbaLpsfKOmgPFq4ySxRr2q0TnUCVa2d7iKFGUZpet6FlCvf9wCF7XuDFC4zSNIwB1I+3x7Utva3pHCRHPWrRMoZvqC8SaWUcIYM9a5AwrcHgwo32k8Jp8hPtzIkvCMU1Ng8y0FIS5ad6LtIt2KSAZS562U66BomNyE5SPdiK1DpoJ108EEnmfE6gHS31wa1NqS6yOCdKHkxfINkNasRlDuhkAyeC5SWD5Hsvf6g4uFHyOAei6S8hGSPR4Kae31JBlfKSYKDzGpvUPZJDio4XUbalSBR19ug8v1KqGhj5KNeHhItfxbUvvV1IljZUzY89iLRuz1A9etlE8F7jSVjMRK9FA3q77uVCB7zlooxSPRAMOiBpsVEcIVMtH5AxO4FOmGKiwa+KA+BuUjzAwPohqOraZS3kwXjf5GmFfTEARUk8EqwJMxGktpboC8+WUoCfzRZgoEuEtok0Bt7FJPANCvQuAgpOsaB/tjxHglXB/2ZspBi1TDQI1vlU8DcaO3NQIrlT4M+GX2Ngly0a65jNYWqAaBXRt2gIOP15nMRCTpHgH7ZrIBCUSOtpSBBbTzomW0KCchfXhrrKQS1iaBvdi0lIMv1FZXrClNA7+xTQcDZUVf2i+KC/wb9s1+V+8m9EE1NEhdcAHroKKf7yUE91XrtAhkGXQReJyBf6cieJfy9FtBJFxIojNLQUOGfDwS91LjR/WS/fiLzeXeiQD/1PuR+0k07hwVf3hX01LAr7ncvQDN9Be8aBvpq8yK3k5V6CX7IexP01qeq3c54SyvJgl8J+usgHJ70EEgLJ+64tw6jtuBwqjg8rwr9bgTosZ4/4sqjhDFF6M6nQJ+t/JSGmaIoX4ibCnptqzIaDhVEqtA3G3QbNQ2XaxFCrEG7EAD6re0QDd8Sge2SwB80Bz036BqtKFgAHwl9Iui7ccUwXMKf103aDoPOoxJpzpbszRT4rVDQe+3pMNzBXfQLmJYA+m90Hgz7M7dd4AtBD/6UdsbMWt0y2EmLLqR2w3Aia/uFXdka9OHAW7Cb3ow1dsLeBlY9ozvGx8c/GRsb2y4yMjDQX6VUC4OFbzB2VNhHTHx4Dlp+xon//OaOF7wUSa2C3fRm600nq7oNcBm+sBAf+oUnFMnvNgsns3VG2POAycBl1ViT1cPUSHWF5Xsz9b6wf/NiYuRtrOHqBDVS+1n4JlNpLK03sGi2Ys3fDVWj8HxWgQ9LrYS9HFj0+xndcYMaqSEsfJulHFZeAAv+WeieQ9XInsO65cvQe8JOBA59D6KbHjMokapbjMIpDB1i7QUOLT+i2yaokZrHyrewU8NAOdtxYFqP7ntQkfweoPB5dtYJ+jPgcBm6cw81UgNYJ7kJfoEqCePgPXTrrxXJ/iMK+zAzXdBvA4OjNPeqqqtGqgVrOy+ej1AXPRnoXoVunqpI6ghKi2FlkKAHAv26eejuV0yKVK2IhMs5sf2D2gX0TbvR/RMUSS1DPajDSBdBd2FgPhLcpkpBuSR8n5FzqO1Af6BGwRmhSCoRdcOTjaoGSWtPL+QWkpynSn5PSTiOjblCXg/07UjztkWRVAJqLxfl7pNcLek9i1RHq5LvE5IWzUQPIX8L5H2ukNmnSmoKCeczcYrkjKG3AOm2UiWfR6R8MwsVy0irgHxkFaElqqQmkXAgCzMErD1O72skXOKvSj6PSBs5cLtN2gLkW7so4URVUgmk6lAGOgm5J73NSPqEMgW/AOE7DBwh/QLkm7loYTdVUmtJZ+kFFZMS6X2GxNcoUw0DhF3IDRDw7yZydSuoVQarkjpGspE7T5oE5N9F8u8qUwvSHTOxsFJQoR+9c/RyjaqkfgZhPLEhAl4A5Lsig08r0+ek5cTSQa5G9FZwsEWZ3O+DCkykwstAPwB5Yz4HrkaqpGaDMI7UCAE/S68LsjhXmao6QUtJ5YAKPOhZebhtUSV1EZRvIhRtgKxA/wwPOFqZPgHhE4TGCleLoheiMbFPmbzyQZ8SygDtBvrPIJetVUmtA900kvEvAY1i4BM2lilTHAi7kukp3LsWBo6wUeKvSupXUBqZzaAVQN9cyQa+pkyjQAfJ3ALFMRCDfJ4zqFJoKccZRKSBcPNNDDzLCPZSJZXGweFEJoEWA4PTOflemYaBPiOSBnqCg284qQpTpXCDc5WGfwknz8jBHk5wmiqpTA7GkOgh3IXA4SVWbnio0kjQKJfYBOrCQhkrOEqVwg3OCZe4zrli4MAfeT2oSiqH88LDBSKFuwQ4bMoMdlSlMRxp4QJ9QANYaMPNGlWqAprqAis5FT4sdOamuoEiqcucUy7wA+d/wGIvbjBNlVZz8mw4n1JOCg/92bnpqUhdOFIH11K4zXgYwg4OVyTfYk5/3DTO78BjAj/LFUmlc7bgznKWMNGLn5OqlMD5i+ZWwBnIRCw/FaoUyzGCYI0E6/BjIoYfpyrZH2GkPWwY5wgw+Rg/N1RJ7ebMhCVxFnHhx88WZRrBOQf7hZPIBdxh52VliuM8ZXkUc+qzcYSbQj9lcrzESCQqTrC5wOY6bl4Ddc7gtEEN5GTw8REzR00KNZ8zFrWGM5GPV3lxdQaF7spJQqVzWvHRnZeloNJhTsx3qMeYfCMfvk5OzvsolbqCeW4HhQk2HRg9w0hVe1DrbRipCmrOWcFJBiPvgmKP43QFDeMM4CSFj91G1WrDSQSt5rzJSXs27jQE1Y7g7AKdwRjenBjvMOHqC+r9FPMr6CrmX8XqWiZmgoJnYAo55Uow+8zlJR52m1RsDUYCMTUEO9VcIli4HgIqPpTTCNOe091c4AwD1d1Ayd/ndMMM41Q3mVkMvAFqHsgZjVmAKXWYTCt6GaDq9zDLMLswN5TZnqd2wkfZLmEOYLIx6aYzl9i9SFD2XZgfMTcwKabTkpbzKVD3eZgnFLcSzDTTgV9IvQsKPwQjfpAIwX5uPsmUvjOoXHtOPUgMp4n5+D+gc8QbVL4Opw2kPSfafGAVmdsNQOm9nZgPIV9giu0m1IXMYFD8x5jhkEmYq8qMDxH5GVT/e8xUyFLMt6Y0ishI5TuCWQHZhjlhSh7XadRVvmTMNshxzFZTglQaFuVbjDkJycYsNSf/QhKhyjcF8w3kT0yCOcEsEs8o3yDMZcgdzCCTCiqhsFb5emGeQl5gepoUWCk4o1WvBcawI9wE28ysgksI4FrVa4iRYIQ/p65ZwUwKmKB40ZwKiPKcSNOqdYfCJS+18+JUR1ThBJsWvEkBZ6mdMjB1EfU4PubleYlCVYzaFWEaI/7HcZgXDKeAewxKV4h5E9EE41RmvpcCjlW6x5gmiBaYIlNr76Jwu67K3cW0QrTGFJoaLKaAm1XuOqYDoh3mibn551HAkQr3L6YbohPmrrlBIom7oer2O6YPogvmusnBdgq4Qd1+wHyK6I75z+wiyijgeGW7hOmH6Iq5bHYwhURZM1X7DvMVogPmhumZf6GARzwV7RfMZ4i2mDumBzHlFNCqaH9jPka0xDwwP0gh4eqjZtcwfRFNMU80YNxNAW+GKdkdTC/Eu5gCDUB4EQX82axijzHdEG9iXuoAEkngBypWgGmPiME47ToAGwltqIK9xjRF1MBIgBa8z1HA+1HqZWDiERGcaC1A+yoKeNJHtRyCrYvw49TWA0wlgeuNihXKqYywG5g3NWH8iQTOVqzanDcQ6hmmtSYgvJCENk6t3uN4Me5jeuoChpHAym5K1RVTpJiXMYO1AUtJ4N0oleqPeQD5ATNVH14nSeAZf4WaiPkHcgqzWh/weBkJ3O2lTgsx30C2YfZqBMbTwC1mZUrCnIQsxWToBL6jgasNqnQEsx2SgPlLK/45NDBdlXIwSyADMLlagQ6VNDBNka5jJkK6YcRPKzCBCL6jROVKMZ9D3uPU1wusIqJNVKEqgm0PqcrppBmvozRQe0eBWnIaQ9wNzDDNQJMiGogz1acfJxyi7mMW6QYGuYjgRwbVmY0pslG+w+zVDkyngiuMirMDc1lRD2C+149hHRVcbVKbHEwaZhmm0KYd8D1BBTf5cOSfMGXK8KZScA+TihmLkSj9QKM7VPBwKDtes0rxjxesXYyi83RiZmF6c1ppCJ6spoK/P85M0H78m5ffChBbY8H2w8RwRugIXiODhXGsWH7Fv1+yKFJkn3OaYnycmNVagnQy6EjlxIb/2LUtXlxLOJEYdRdzQU+mrWQQP/NkYzQ+1KNjTII6i3lp46RjHugJ/I7SwQP1mIgqeTiIOckWIT3A/K64GzESqSeof50O5vVgwXIUH/6Nt/3EEybYQ6CJnM6aghb36aAjzchAOtZosbWOaFpz5oG6cabqCvo76CBuCyI3QKsZxNL0hmIZx/kEVItzWFvwskYIr/QgFnEPa75yRaRIkjkxILdXmJv6gmmU0DnXg5L3UXRLx9fNxfEzxvACqR8wEqovWEgJ8ddoQivRXV3bYgXhU4q5oshbOB01ZvyeFJZNNlF5G91Y29ReCK0EexQ1ijNHY+DxAynEY+1p9HG4EyJmdhHAdM5MVHNOhs7A5yAtdFgtBCLuoNtn9WbvHKc7Kpjz0qEzCLlAC/Fcd7fzPYkUf3qSN7dCTmWUuo2Rt7QG4ZeJoWtJgHsZ7Eh0f1/OYgSbZ2Md4YzTG0ReJ4Z4a4LJneYg3cMDDGyN4KQpdgLnoOYgOp8a4sk+7jNOI4SYPdTA1G7OUlhLzlO75qBZPjnEzBZu0r0SiZ9OMrF0h9ML5m9gJF530OYePaxeGOIOkbeR/tnRRn6qCzcCpv7kJGgP2hbSQyxLD6sx/1PIYm6ymZuRnKuKnsS5qD/oUsIAYll6aM2YtiOXvyebeTnFScUN4hR56w+63+cAsXhOSE0sRUYvJpkZ8XzJGYRrxJF2FgA63GUBsXxZk4f2BvJ6ugsf7YRbD2fP4yyzAtCqgAdEp73Dw0lwMoOuhR5crODk2nDqCOeKJYCYPCYQcd9Q4z9rVYz8bjEy8S/nuOKP4UhdSwCRl9lAzHnd7x+EX0GOk3moKtwpLhADmmwN4LELfCAWftDw70TmIsv7eRgGauIC9jzOJYsAYacZQaxe0+nPjOOKkOdSAwsnOUVeLqCOcIzyFgHqHOIEES8vSU4cNe88sh3GQVAxJ1O54liO9LMK4GXnhf0YDvoJd4pLNASdtAxgWi5TbTg4A2rkEra7nJIQywDwviZPHRkILeXcs7mESuLIYAsB/6qSplYMDBZuknLN3qB0KwG978tSIwbSQL1dxL+EY0RZCWh5TZLq0Asv45QGuojK4uBkqYCIU1LkNNMbLtx9QDUR9KtcgN8GGboK9LNA75GJAWELuQDDdJf87KdX0wlqR0ZdB30sGQAJ96Xna3qLhJtvoLMMdMtTNqD5RdlJI+f+CPQF0G0CwmHSAf5bJGcoud4C7kvIfh+0TT7AkKZJTWNyZ0F3zITUBpCzvnwAjC6TmGIDtcoGyAaU24JwpoxA8zPysg+ozxZwb1KOXNBNTxkBL5u0zKPmdhuUbyKlkkE4WkoAnn8gKX2pdRXwEqDdinRQUuDx41JS7UstnfQEMfsdEHaUFPBIc0nIASAeL+CbRmJqMWm1rAD0yZOPOdR2kxYB9cakyjBpgaC10tGBWOVSUldy6k8QLpAXgMTbcnHVQGyFgC8b6CWSimtLDISsk4pFQDvoOWka0K9kgHCqzACMvC0RTxKbImBHAwbUaVK+l9RAnZWaLBSYaHncI20FDnuRcILcAMRdkIQ0oD1AyINYcDwkXTJLDnjNqpSBirq03G+Q8swsqAUkfEF2AJpuk4CFQHuokOcAj9WcpCue0gPQ54zo8gNoed4huRoxodJIOEGCwHNKsdhGAe0xQv4BuPwIdc0iQQAhi6sFthJo+zxEDWfDcZeEk6QIIMLmEtVpH2KThVzgwYaairrpI0cAHXeL6VYU0PZ7gpoHfL5RRMJpsgTQ6ycBlXYA4lOFXFmPEZWCKgmVJoAndoumoi8QDy9EfQmcxqDQJlEAPXdoIintA9SThKy1YEVloZwtZAqg5coqYRR1BepxBuq/wGsvFO6QK4D61iIx5DYH6rZsQccx43YZhU9JFoBf8nEB7A8G8h8KOhu4HcA66yFbANBtTSVzSyxA3vsWazQ7jlsonCJhALVTchkrHgUMzhD0FTM7ahyr9DEZAzAmbHcxlRUJDFZ4yZoM/Po+ReE6OQOAiJm5DFW8YwQO9wu6sBZDagYL+8oagKHXqjJm9jwOLHYT9nTgOOQ564JF2gCg1gv7ND4KxhmAxYC7rLv+LKn5LEyTOQBoMusiDxUfBACT64WdCjwHF7IqY+QOADp8fJ2ca00EcNnEYBX4MqVmsHCvQfYAjD3S8ylVZ8QAmx5/CXsycB2Qy8Lx8gcA5r62W0TKFj0GjM4Wdp4XWyoRdq+uCgCA6cnFee53c3YwcNqgBPYq8O37mIVfKwIAGLp+cEJzowdf9zcBq44fhH3FkzE1HoZ9leGPYc99c9stKn58vhZwO1/g44Fzzxuw9Urxx8hE667CGtCu75jT3wf4bW7ALplZUx/CJivHn4Z0Gjl1xYafjl0u/NP83KNZm5bMSO7fzAI8B90WeCLwbrvEaq4mwt0t8CwDc+odJ+k66MH9BO6KBfYPkr7Qg6o9o9mA/+rFoJE6kOM7gd+vKwC1n+MK1oGWC/0dEOE/nF9B//1Q6DkWEUQLd67+0+AFbiCIcACol+7j94/Qd4EQ93LKLHqP7aDQHS2F4PaUsxX03mmC/wCE+KZwJ+k9bcpwl33F8H9QM52nRq7Qtd4gxizOFdB3Q/4T/JcgRr8Sjk3f8cwRfH6gILoJd7iuY9sh/EQQ5BqOM0jXWSD87SDKy5xDoOeOR/cvbiiKysKdpef0cxCYCKIcBOqh47QrQfffaxTGAU6Jh34TnY/uf78RiNItl7MJdNvwq0hwLAjzHeG+qts0yEWCa0Cc00FRek3IWSR4LVAglziXQacNOIoEXb1AnP4lnOU6je9+pJgGAu0h3GH6jN8epHjQLJL1HGegLlP7AFIsbQoivcbJAj026BckmQQirS7cmXpM2CkkmQFCHQbqqsNEXEKSx73FcphTZNZfml1Dkvcag1DLFXDWg+7a/AaSdPUHsb4v3Am6S/c7SHMqCHYmKFJvGVmBNDcbRPMt5yLorCka0rwQAIINKuMs0VfMNiRa2gJE20e4g3WVWjuRqDYChLuJ4/DXUxqcQKppIN4bnH2go/bMR6qrDeKpJdxpOkpyFVLdawHxjgR10k28ViLZc4Eg4GOcQpNeEnUSyd6OAgE7CjlrQSdNKESy5V1AxM2E+5I+Ykh1IVnXMyDkOaBwXaT+j0j4DRDz95zzoIcOuYOEPwExhxicdB3EO11DwquMgvpQuAP0j5ankPIGMwg6iVPlp3cYUqqQ8g8WEPVtzs+gc4bvRtK7vEDUdYX7nr5hSC5B0of8QNijQbEshA3wUJQWB5H20QAQ90nOHSM533hrtoYXn1YRj9RKpP1bKIjb4wXnOyDtFTf3kAP/fEOEcnQ7i8Qv1QOBtxTuC3RMHadmluPffjDdSyn8l7iQ+LkGIPL5oIZEYl7bWIgPMWeQOhhfKkDqx0NA6D9zzgDB0ETbVXzou1orQudDSP5IHRB6qMH5xN384q3ZGtaoK6OuAjTM0JD83log9k+E+7Q7ecenZVajGxalWiTPJ60c6e/wBsGncip93MXcddrPlei2F0caJM70XB4yuM4TBG+7x8kEt4xMtheim59OlDVD4nnk8BsziL6+cN+tuYgXvylAkvt6yJjhmVPI4hIjCH8cqG3NhIyw5SDhHd2ka0A2sqilggSe4RQYHp7f0x8fdyH13XFSFX8QeawYCRLo+ZKzBh6uOTY1sxJ5PDDIIEnGQQeRyXtPgAy2EW7SQzC2fXtHGXJ67F+eEuQ76Xfk8lJTkMJFHK3eP4lMzriB/Bak1ZGcuml3kc1DdUEOf+Wcgr8bNubLK8j1g2XNJKb5F5XI51ovkMNwJ+ejv/CNt2ZryHt2sreUWBIzNWQ03QiS+Jlw+wKAJW7uIQeK8NYHTaSj1aeFyGnFiyCN2znlvh1SfyxHcWqZ//KVCL+XDiOvVzuANNoegApRuKUZ8UYpMPX+vASZzQwGeWwkFjfvww6iM/Zcko/calYTSOQkq4OIV9N7GMTVIi0X+S0ZDlJ53gIh4rWFcR4CMvf66ApyfC4GpNLrlTVCxLJtyQ2EUjfJXoQ8bwkAuWwvVtr166wnvYTgEffBSeS68k0DSOZSS/XH8t3Tunuw5tVz6rYS5PtsW5DOPyzXH8t+nj+4LkshQz46UIWca0u9QTojnZbsT3O+nhwXyEhgr9e/PI/c3xoIEvo8Sv7VrbOHt7QQ82g1xrrjOopwZxjI6Ley96fO3J0LJ/aN8XY7/9ZDUhZtOVWFgqxIMYCMGm8rwV/fzt606N/jB3eLqlUTHvVa9ho24d+frMu+i2I93QrktD0qqqPw8unDmevtq20220fWdJttrX1zZubh7NxiFHTVLAtI6nuqIp1H24O0/qSLPUg1gbT6VuphOyJAYgeg/l2YDFK7SP+yh4DcntO7TvUGyW2I+va9FDPI7ku6lsMWDPK7Vs/KbAkSbLyjX11MBCnuiCKu2F+mQEVveYAcTxOOK9s6qBYEWysUp8waCLK8Vyy5tsQg+PNwm0NhHqSHgjTXqhZHgT05Av5+jF1TlCpbfZDowSjGwg2vxsDDbL9RU5Cq5Q1BqhcLoDwzLd4DHnqLDIdiuOxRINkXmHMcnBtngRqOXlmtEA+WNgHZboSMa6cXDfIHt2y8uEwRbk0PBvmewNZNe/Jj4Mb+KdcUICfFB2R8PUt37Cmx4Paeib9IXlaiCaTcVMhO2Y632xqBaJ+NDmlz2juBrHdFVp3Z1ngLkK6XelXK8qwRIO8zGcm1JQYAg6b4bZpkOTMTTSDzWUzk2EaEAJ/R869L1IUpdUHu/asZuGVPbgzcGnvYyqSo0h5vANl/BokXb01paQCeA5KzNMlx7no5CBRwGSVHtjXeE1hvmJKlSYsrKyUM1DCHiis7PdEfRBiekiUlZ1Prgyo2QZK/LR0WBAJt+s4+p1Rov7wdDgr5qvsV2JMjQLxBiRnFklC6LbkhqOUm9yrc+FoMCNvSf+EZ0bmy53Q3gWqa77tPeWZavAeIPjTRliesu/bkBqCi3dE9HYfmxnmBJBrapawvEM6NtW/EmkBRZ7nDmfTBASCbzV5clSMK1+nl4xqDyh6qqStfjg0DWQ15esbWfOaK98xLqA2KG+isiTv2CVEgvQ2fmbPxkoujmzvmJ0YZQIGH48Mu2/lOOyNIs0+HF/7zv1wnFzd2fTqhZxAos+2hVO9P6+kJEu4ZnZCyZOfZEjLlv2Xa3h3W2hcU+/I/0k78J8EPJN+/Rb8XZy7fsOdMvsMd7l/M2rR81muD24eAmkfj38+xjQwBtQxsEvtE/8Txk1KtVusHtj9fbrXOTU1JHjM8PjYyyACqP+lv3LYnN4ZH8Fv/pCwzNdYAj+Q9itGRbY33hEf2TT/o6wP/9////f9oHVZQOCD8AQAAMDoAnQEqAAIAAj4xGIxEoiGhEAQAIAMEtLdwu7CNoAT2Ae+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ9YAAP7/+C2QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==");
+      mask-image: url("data:image/webp;base64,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");
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      mask-size: contain;
+    }
+
+    /* Quando a dobra 9 cobre a dobra 8, todo o conteúdo da dobra 8
+       desaparece para deixar a chamada final em evidência. Ao voltar,
+       título, subtítulo e cards reaparecem. */
+
+    /* Ajustes finais da dobra 9 e da FAQ. */
+    .cta-fold {
+      box-shadow: none !important;
+    }
+
+    /* O grupo FAQ + contato fica mais compacto e centralizado,
+       com margens maiores nas bordas da página. */
+    .faq-fold__layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 52px;
+      align-items: start;
+      width: min(100%, 1320px);
+      margin: 0 auto;
+    }
+
+    .faq-fold__main {
+      min-width: 0;
+      margin: 0;
+      padding-left: clamp(24px, 2vw, 36px);
+    }
+
+    .faq-fold__list {
+      width: 100%;
+      max-width: 900px;
+    }
+
+    .faq-fold__contact {
+      justify-self: start;
+      width: min(100%, 288px);
+      margin-left: -12px;
+    }
+
+    @media (max-width: 1100px) {
+      .faq-fold__layout {
+        width: min(100%, 800px);
+        grid-template-columns: 1fr;
+        gap: 42px;
+      }
+
+      .faq-fold__main {
+        padding-left: 20px;
+      }
+
+      .faq-fold__list {
+        max-width: 100%;
+      }
+
+      .faq-fold__contact {
+        justify-self: center;
+        width: min(100%, 420px);
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .faq-fold__layout {
+        width: 100%;
+        gap: 36px;
+      }
+
+      .faq-fold__main {
+        padding-left: 0;
+      }
+
+      .faq-fold__contact {
+        width: 100%;
+        margin: 0;
+      }
+    }
+
+
+    /* Ícone enviado dentro do círculo verde, em tom claro da paleta. */
+    .faq-fold__contact-icon {
+      background: #4d8066;
+      color: #f5f2e3;
+    }
+
+    .faq-fold__whatsapp-mark {
+      display: block;
+      width: 25px;
+      height: 25px;
+      background-color: #f5f2e3;
+      -webkit-mask-image: url("data:image/webp;base64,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");
+      mask-image: url("data:image/webp;base64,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");
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      mask-size: contain;
+    }
+
+    .faq-fold__contact-button {
+      background: #dceefa !important;
+      color: #503228 !important;
+    }
+
+    .faq-fold__contact-button:hover,
+    .faq-fold__contact-button:focus-visible {
+      background: #c6e0ef !important;
+      color: #503228 !important;
+    }
+
+    /* O conteúdo da dobra 8 acompanha a borda da dobra 9 por filtro,
+       sem interferir na opacidade e na subida da animação original de entrada.
+       Assim, a entrada suave permanece ativa e o desaparecimento acompanha
+       a rolagem de forma independente e reversível. */
+    html.js .payment-fold .payment-fold__title.reveal,
+    html.js .payment-fold .payment-fold__intro.reveal,
+    html.js .payment-fold .payment-fold__card.reveal {
+      filter: opacity(var(--cta-element-opacity, 1));
+      will-change: opacity, filter, translate;
+    }
+
+
+    /* FAQ: fundo creme idêntico ao restante do site. */
+    .faq-fold {
+      background: var(--hero-cream, #fbf6f0) !important;
+    }
+
+    /* Linhas horizontais acompanham a largura da pergunta mais longa.
+       O conjunto FAQ + contato fica centralizado, com folga nos dois lados. */
+    .faq-fold__layout {
+      display: grid;
+      grid-template-columns: max-content 300px;
+      justify-content: center;
+      align-items: start;
+      column-gap: clamp(40px, 3.4vw, 64px);
+      width: min(100%, 1400px);
+      margin: 0 auto;
+    }
+
+    .faq-fold__main {
+      display: block;
+      width: max-content;
+      max-width: 100%;
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+    }
+
+    .faq-fold__list {
+      display: block;
+      width: max-content;
+      max-width: 100%;
+      border-top: 1px solid rgba(80, 50, 40, .22);
+    }
+
+    .faq-fold__item {
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .faq-fold__trigger {
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .faq-fold__contact {
+      justify-self: start;
+      width: 300px;
+      max-width: 100%;
+      margin: 66px 0 0;
+    }
+
+    /* Botão da caixa "Ainda com dúvidas?": vinho com texto creme. */
+    .faq-fold__contact-button,
+    .faq-fold__contact-button:hover,
+    .faq-fold__contact-button:focus-visible {
+      background: var(--hero-wine, #771433) !important;
+      color: var(--hero-cream, #fbf6f0) !important;
+    }
+
+    /* Dobra 5: negrito evidente para a frase de destaque e títulos dos cards. */
+    .fifth-fold__title-emphasis {
+      font-weight: 700 !important;
+      font-synthesis: weight;
+      -webkit-text-stroke: .38px currentColor;
+    }
+
+    .fifth-fold__card h3 {
+      font-weight: 700 !important;
+      font-synthesis: weight;
+      -webkit-text-stroke: .32px currentColor;
+    }
+
+    @media (max-width: 1100px) {
+      .faq-fold__layout {
+        grid-template-columns: minmax(0, 800px);
+        justify-content: center;
+        width: min(100%, 800px);
+        row-gap: 42px;
+      }
+
+      .faq-fold__main {
+        width: 100%;
+      }
+
+      .faq-fold__list {
+        width: max-content;
+        max-width: 100%;
+      }
+
+      .faq-fold__contact {
+        justify-self: center;
+        width: min(100%, 420px);
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .faq-fold__layout {
+        width: 100%;
+        row-gap: 36px;
+      }
+
+      .faq-fold__main,
+      .faq-fold__list {
+        width: 100%;
+      }
+
+      .faq-fold__contact {
+        width: 100%;
+        margin: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .payment-fold__title-line,
+      .payment-fold__intro-line,
+      .payment-fold__card {
+        filter: none !important;
+        will-change: auto;
+      }
+    }
+
+
+    /* Dobra 4: papel com a mesma entrada suave de papel da dobra 2. */
+    .fourth-fold__paper.reveal--paper {
+      transform: translateX(-50%);
+    }
+
+    /* Dobra 5: o vinho passa a ser uma camada independente animável.
+       O conteúdo mantém suas posições e fica acima da camada de fundo. */
+    .fifth-fold {
+      isolation: isolate;
+      background: transparent !important;
+    }
+
+    .fifth-fold__background {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: #771433;
+      pointer-events: none;
+    }
+
+    .fifth-fold > .fifth-fold__title,
+    .fifth-fold > .fifth-fold__carousel-shell,
+    .fifth-fold > .fifth-fold__live {
+      z-index: 1;
+    }
+
+
+    /* Padronização dos subtítulos pela escala aprovada na introdução da dobra 8.
+       Mantém os pesos, cores, alinhamentos e animações originais de cada seção. */
+    .hero__copy,
+    .second-fold__copy,
+    .third-fold__description,
+    .sixth-fold__intro,
+    .cta-fold__subtitle {
+      font-size: 24.975px;
+      line-height: 30px;
+    }
+
+    /* Em telas desktop, replica exatamente a proporção usada na dobra 8. */
+    @media (max-width: 1920px) and (min-width: 1101px) {
+      .hero__copy,
+      .second-fold__copy,
+      .third-fold__description,
+      .sixth-fold__intro,
+      .cta-fold__subtitle {
+        font-size: 1.30078125vw;
+        line-height: 1.5625vw;
+      }
+
+      /* Acomoda as frases mais longas sem alterar a hierarquia ou alinhamento. */
+      .second-fold__copy {
+        width: min(850px, calc(100% - 48px));
+      }
+
+      .second-fold__copy-line {
+        width: auto;
+        max-width: 100%;
+        white-space: normal;
+      }
+
+      .third-fold__description {
+        width: min(1000px, calc(100% - 80px));
+      }
+
+      .third-fold__description-line,
+      .sixth-fold__intro-line,
+      .cta-fold__subtitle-line {
+        white-space: normal;
+      }
+
+      .sixth-fold__intro {
+        width: min(900px, calc(100% - 80px));
+      }
+
+      .cta-fold__subtitle {
+        width: min(1200px, calc(100% - 96px));
+      }
+    }
+
+    /* Tablet: mesma escala responsiva da dobra 8. */
+    @media (max-width: 1100px) {
+      .hero__copy,
+      .second-fold__copy,
+      .third-fold__description,
+      .sixth-fold__intro,
+      .cta-fold__subtitle {
+        font-size: clamp(15px, 2.1vw, 20px);
+        line-height: 1.35;
+      }
+    }
+
+    /* Celular: mesma escala responsiva compacta da dobra 8. */
+    @media (max-width: 540px) {
+      .hero__copy,
+      .second-fold__copy,
+      .third-fold__description,
+      .sixth-fold__intro,
+      .cta-fold__subtitle {
+        font-size: clamp(14px, 3.8vw, 16px);
+        line-height: 1.35;
+      }
+    }
+
+
+    /* Dobra 2: restaura somente o tamanho original do texto da carta. */
+    .second-fold__copy {
+      font-size: 20px !important;
+      line-height: 24px !important;
+    }
+
+    @media (max-width: 1920px) {
+      .second-fold__copy {
+        font-size: 1.0416667vw !important;
+        line-height: 1.25 !important;
+      }
+    }
+
+
+    /* Dobra 5: a camada vinho ultrapassa discretamente as bordas do contêiner
+       durante o scale de entrada, evitando frestas claras nas laterais. */
+    .fifth-fold__background {
+      inset: -2%;
+      width: auto;
+      height: auto;
+      transform-origin: center center;
+    }
+
+
+    /* Dobra 2: texto acompanha a leve inclinação da carta inteira. */
+    .second-fold__content {
+      transform: translate(-50%, -50%) rotate(-0.7deg);
+      transform-origin: center center;
+    }
+
+
+
+/* FOOTER — configuração copiada do site de referência anexado */
+.site-footer {
+  position: relative;
+  width: min(100%, 1920px);
+  min-height: 0;
+  margin: 0 auto;
+  padding: 68px 0 25px;
+  background: #34231e;
+  color: #f4f1e2;
+}
+
+.site-footer .site-footer__main {
+  display: grid;
+  grid-template-columns: 1.1fr .7fr .8fr 1fr;
+  gap: 50px;
+  width: min(calc(100% - 2 * clamp(22px, 6.2vw, 96px)), 1440px);
+  max-width: none;
+  margin: 0 auto;
+  padding-bottom: 53px;
+}
+
+.site-footer .site-footer__brand {
+  text-align: center;
+}
+
+.site-footer .site-footer__brand-logo {
+  display: block;
+  width: min(250px, 100%);
+  height: 82px;
+  max-width: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: none;
+  mix-blend-mode: normal;
+  opacity: 1;
+  margin: 0 auto;
+}
+
+.site-footer .site-footer__tagline {
+  max-width: 255px;
+  margin: 12px auto;
+  color: rgba(244, 241, 226, .7);
+  font-family: var(--instrument-serif);
+  font-size: 1.45rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.site-footer .site-footer__column-title {
+  margin: 7px 0 18px;
+  color: #f4f1e2;
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.site-footer .site-footer__links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer .site-footer__links li {
+  margin: 0;
+  padding: 0;
+}
+
+.site-footer .site-footer__links a,
+.site-footer .site-footer__links span {
+  color: rgba(244, 241, 226, .75);
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: .83rem;
+  font-weight: 400;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: color .2s;
+}
+
+.site-footer .site-footer__links a:hover,
+.site-footer .site-footer__links a:focus-visible {
+  color: #f4f1e2;
+}
+
+.site-footer .site-footer__conversation {
+  grid-column: auto;
+}
+
+.site-footer .site-footer__conversation-title {
+  margin: 0 0 14px;
+  color: #f4f1e2;
+  font-family: var(--instrument-serif);
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.site-footer .site-footer__conversation-copy {
+  max-width: none;
+  margin: 0 0 17px;
+  color: rgba(244, 241, 226, .7);
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: .83rem;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.site-footer .site-footer__conversation-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 0 8px;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  border-radius: 0;
+  background: transparent;
+  color: #f4f1e2;
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: gap .25s;
+}
+
+.site-footer .site-footer__conversation-link:hover,
+.site-footer .site-footer__conversation-link:focus-visible {
+  gap: 19px;
+  color: #f4f1e2;
+}
+
+.site-footer .site-footer__arrow {
+  display: inline-block;
+  width: .58em;
+  height: .58em;
+  flex: none;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  font-size: 1em;
+  line-height: 0;
+  vertical-align: middle;
+}
+
+.site-footer .site-footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: min(calc(100% - 2 * clamp(22px, 6.2vw, 96px)), 1440px);
+  max-width: none;
+  margin: 0 auto;
+  padding-top: 18px;
+  border-top: 1px solid rgba(244, 241, 226, .25);
+  color: rgba(244, 241, 226, .55);
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: .68rem;
+  font-weight: 400;
+  letter-spacing: .05em;
+  line-height: 1.3;
+}
+
+.site-footer .site-footer__bottom p {
+  margin: 0;
+}
+
+.site-footer .site-footer__top-link {
+  color: rgba(244, 241, 226, .55);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .2s;
+}
+
+.site-footer .site-footer__top-link:hover,
+.site-footer .site-footer__top-link:focus-visible {
+  color: #f4f1e2;
+}
+
+@media (max-width: 980px) {
+  .site-footer .site-footer__main {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 42px;
+  }
+}
+
+@media (max-width: 700px) {
+  .site-footer {
+    padding: 68px 0 25px;
+  }
+
+  .site-footer .site-footer__main,
+  .site-footer .site-footer__bottom {
+    width: min(calc(100% - 44px), 1440px);
+  }
+
+  .site-footer .site-footer__main {
+    grid-template-columns: 1fr 1fr;
+    gap: 34px 24px;
+  }
+
+  .site-footer .site-footer__brand {
+    grid-column: 1 / -1;
+  }
+
+  .site-footer .site-footer__conversation {
+    grid-column: auto;
+  }
+
+  .site-footer .site-footer__brand-logo {
+    width: 220px;
+    height: 74px;
+  }
+
+  .site-footer .site-footer__conversation-title {
+    font-size: 1.7rem;
+  }
+
+  .site-footer .site-footer__bottom {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 7px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 390px) {
+  .site-footer .site-footer__conversation-title {
+    font-size: 1.45rem;
+  }
+}
+
+
+/* Ajuste pontual: margens do footer alinhadas ao grupo visual da dobra FAQ. */
+@media (min-width: 1101px) {
+  .site-footer .site-footer__main,
+  .site-footer .site-footer__bottom {
+    width: min(80.6%, 1476px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .site-footer .site-footer__brand {
+    text-align: left;
+  }
+
+  .site-footer .site-footer__brand-logo {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .site-footer .site-footer__tagline {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .site-footer .site-footer__conversation-copy {
+    max-width: 100%;
+  }
+}
+
+.site-footer .site-footer__separator {
+  padding-inline: .7em;
+}
+
+
+    /* Prévia da dobra 9: a borda fica na base da dobra 8 sticky,
+       na área livre abaixo dos cartões. A pausa e a subida real da dobra 9
+       continuam controladas pela estrutura e pelos estilos originais. */
+    @media (min-width: 1101px) {
+      .payment-fold::after {
+        content: "";
+        position: absolute;
+        z-index: 3;
+        left: 50%;
+        bottom: 0;
+        display: block;
+        width: calc(100% - 64px);
+        max-width: 1840px;
+        height: 32px;
+        transform: translateX(-50%);
+        border-radius: 28px 28px 0 0;
+        background: #771433;
+        pointer-events: none;
+      }
+    }
+
+    /* FAQ: mesma velocidade cromática dos botões das dobras 3 e 9. */
+    .faq-fold .faq-fold__contact-button {
+      transition-property: transform, box-shadow, background-color, border-color, color !important;
+      transition-duration: 520ms, 520ms, 700ms, 700ms, 700ms !important;
+      transition-timing-function:
+        cubic-bezier(.16,1,.3,1),
+        cubic-bezier(.16,1,.3,1),
+        ease-in-out,
+        ease-in-out,
+        ease-in-out !important;
+      transition-delay: 0ms, 0ms, 0ms, 0ms, 0ms !important;
+    }
+
+    .faq-fold .faq-fold__contact-button:hover,
+    .faq-fold .faq-fold__contact-button:focus-visible {
+      transform: translateY(-2px);
+      background: var(--hero-cream, #fbf6f0) !important;
+      color: #503228 !important;
+      box-shadow: 0 6px 12px rgba(73, 48, 31, .17);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .faq-fold .faq-fold__contact-button {
+        transition: none !important;
+      }
+    }
+
+
+    /* Dobra 9: remove apenas o fade e o deslocamento do contêiner externo.
+       A subida passa a acompanhar somente a rolagem natural da página.
+       As animações de entrada do título, subtítulo e botão permanecem ativas. */
+    html.js .cta-fold.reveal,
+    html.js .cta-fold.reveal.is-visible {
+      opacity: 1 !important;
+      translate: 0 0 !important;
+      scale: 1 !important;
+      transition: none !important;
+      will-change: auto !important;
+    }
+
+
+    /* Dobra 9: garante o mesmo arredondamento nos quatro cantos,
+       inclusive na base durante a sobreposição e a rolagem. */
+    @media (min-width: 1101px) {
+      .payment-cta-stack > .cta-fold {
+        border-top-left-radius: 28px !important;
+        border-top-right-radius: 28px !important;
+        border-bottom-left-radius: 28px !important;
+        border-bottom-right-radius: 28px !important;
+        clip-path: inset(0 round 28px);
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .payment-cta-stack > .cta-fold {
+        border-top-left-radius: 22px !important;
+        border-top-right-radius: 22px !important;
+        border-bottom-left-radius: 22px !important;
+        border-bottom-right-radius: 22px !important;
+        clip-path: inset(0 round 22px);
+      }
+    }
+
+    @media (max-width: 540px) {
+      .payment-cta-stack > .cta-fold {
+        border-top-left-radius: 18px !important;
+        border-top-right-radius: 18px !important;
+        border-bottom-left-radius: 18px !important;
+        border-bottom-right-radius: 18px !important;
+        clip-path: inset(0 round 18px);
+      }
+    }
+
+
+    /* A prévia da dobra 9 não deve permanecer atrás dos cantos inferiores
+       depois que a CTA começa a entrar. Assim, o arredondamento da própria
+       seção fica visível, sem remover a prévia antes da transição. */
+    @media (min-width: 1101px) {
+      .payment-cta-stack:has(> .cta-fold.is-visible) .payment-fold::after {
+        display: none !important;
+      }
+    }
+
+
+    /* TOP BAR — organização inspirada na referência, com a paleta deste site. */
+    .site-header {
+      position: fixed;
+      z-index: 100;
+      top: 16px;
+      left: 50%;
+      width: min(calc(100% - 2 * clamp(22px, 6.2vw, 96px)), 1440px);
+      height: 70px;
+      transform: translateX(-50%);
+      border: 1px solid rgba(81, 51, 41, .18);
+      border-radius: 14px;
+      background: #fbf6f0;
+      box-shadow: 0 8px 28px rgba(54, 37, 31, .09);
+      transition: height 250ms ease, border-color 250ms ease, box-shadow 250ms ease;
+    }
+
+    .site-header.is-scrolled {
+      height: 70px;
+      border-color: rgba(81, 51, 41, .18);
+      box-shadow: 0 8px 28px rgba(54, 37, 31, .09);
+    }
+
+    .site-header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      width: 100%;
+      height: 100%;
+      padding: 0 22px;
+    }
+
+    .site-header__brand {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      width: 170px;
+      text-decoration: none;
+    }
+
+    .site-header__brand img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 64px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    .site-nav {
+      display: flex;
+      flex: 1 1 auto;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .site-nav__links {
+      display: flex;
+      flex: 1 1 auto;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(16px, 2.25vw, 34px);
+      min-width: 0;
+    }
+
+    .site-nav a {
+      position: relative;
+      flex: 0 0 auto;
+      color: #513329;
+      font-family: "ArgentumSansSemiBold", "Argentum Sans", Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: .065em;
+      text-decoration: none;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .site-nav__links > a::after {
+      position: absolute;
+      right: 0;
+      bottom: -7px;
+      left: 0;
+      height: 1px;
+      content: "";
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 220ms ease;
+    }
+
+    .site-nav__links > a:hover::after,
+    .site-nav__links > a:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    .site-nav .site-nav__cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 0 19px;
+      border: 1px solid #513329;
+      border-radius: 999px;
+      background: transparent;
+      color: #513329;
+      box-shadow: none;
+      transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+    }
+
+    .site-nav .site-nav__cta:hover,
+    .site-nav .site-nav__cta:focus-visible {
+      transform: none;
+      border-color: #513329;
+      background: #513329;
+      color: #fbf6f0;
+      box-shadow: none;
+    }
+
+    .site-nav__arrow {
+      display: inline-block;
+      font-family: Arial, sans-serif;
+      font-size: 20px;
+      line-height: .8;
+      transform: translateY(-1px);
+    }
+
+    .site-menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      flex: 0 0 auto;
+      padding: 10px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .site-menu-toggle span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      margin: 6px auto;
+      background: #513329;
+      transition: transform 250ms ease;
+    }
+
+    .site-menu-toggle[aria-expanded="true"] span:first-child {
+      transform: translateY(3.8px) rotate(45deg);
+    }
+
+    .site-menu-toggle[aria-expanded="true"] span:last-child {
+      transform: translateY(-3.8px) rotate(-45deg);
+    }
+
+    .site-menu-toggle:focus-visible {
+      outline: 2px solid #771433;
+      outline-offset: 3px;
+    }
+
+    :is(#projects, #services, #process, #about, #project-cta) {
+      scroll-margin-top: 96px;
+    }
+
+    @media (max-width: 760px) {
+      .site-header {
+        top: 10px;
+        width: calc(100% - 28px);
+        height: 70px;
+      }
+
+      .site-header.is-scrolled {
+        height: 70px;
+      }
+
+      .site-header__inner {
+        gap: 12px;
+        padding: 0 14px;
+      }
+
+      .site-header__brand {
+        width: 155px;
+      }
+
+      .site-menu-toggle {
+        display: block;
+      }
+
+      .site-nav {
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 0;
+        left: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 20px 20px;
+        border: 1px solid rgba(81, 51, 41, .18);
+        border-radius: 14px;
+        background: #fbf6f0;
+        box-shadow: 0 10px 28px rgba(54, 37, 31, .12);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        transition: opacity 220ms ease, transform 220ms ease, visibility 220ms ease;
+      }
+
+      .site-nav.is-open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .site-nav__links {
+        display: flex;
+        flex: 0 0 auto;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 0;
+        width: 100%;
+      }
+
+      .site-nav a:not(.site-nav__cta) {
+        padding: 16px 0;
+        border-bottom: 1px solid rgba(81, 51, 41, .15);
+        font-size: 12px;
+      }
+
+      .site-nav__links > a::after {
+        display: none;
+      }
+
+      .site-nav .site-nav__cta {
+        justify-content: center;
+        min-height: 48px;
+        margin-top: 16px;
+      }
+
+      /* Mantém no mobile a posição vertical da Hero que antes era ocupada
+         pela logo centralizada, agora transferida para a top bar. */
+      .hero {
+        padding-top: 164px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .site-header,
+      .site-nav,
+      .site-nav a,
+      .site-nav .site-nav__cta,
+      .site-menu-toggle span {
+        transition: none !important;
+      }
+    }
+
+
+    /* A top bar aparece apenas junto à Hero e retorna quando a página
+       volta ao topo. Ao rolar para baixo, sai da tela suavemente. */
+    .site-header {
+      transition:
+        transform 260ms ease,
+        opacity 180ms ease,
+        height 250ms ease,
+        border-color 250ms ease,
+        box-shadow 250ms ease;
+    }
+
+    .site-header.is-hidden {
+      transform: translate(-50%, calc(-100% - 12px));
+      opacity: 0;
+      pointer-events: none;
+    }
